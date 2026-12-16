@@ -80,6 +80,19 @@ test('user-facing package copy calls the platform HOJ and avoids upload/team dis
   }
 })
 
+test('skill guidance leaves problem.author to the uploading HOJ account', async () => {
+  const skill = await readFile(path.join(root, 'skills/hoj-luogu-import/SKILL.md'), 'utf8')
+  const api = await readFile(path.join(root, 'skills/hoj-luogu-import/references/hoj-api.md'), 'utf8')
+  const buildTemplate = await readFile(path.join(root, 'skills/hoj-luogu-import/references/templates/build_dataset.py'), 'utf8')
+  const verifyTemplate = await readFile(path.join(root, 'skills/hoj-luogu-import/references/templates/verify_dataset.py'), 'utf8')
+  assert.match(skill, /不要写入 `problem\.author`/)
+  assert.match(api, /示例有意省略 `problem\.author`/)
+  assert.match(api, /当前上传账号的用户名设为作者/)
+  assert.equal(buildTemplate.includes('AUTHOR = '), false)
+  assert.match(verifyTemplate, /assert "author" not in p/)
+  assert.equal(skill.includes('作者 `彭老师`'), false)
+})
+
 test('the original icon is a self-contained image without scripts', async () => {
   const icon = await readFile(path.join(root, 'icon.svg'), 'utf8')
   assert.match(icon, /^<svg[^>]+viewBox="0 0 36 36"/)

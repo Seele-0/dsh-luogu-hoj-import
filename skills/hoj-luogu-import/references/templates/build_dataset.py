@@ -44,7 +44,6 @@ ORDER = [
 ]
 
 PROBLEM_ID_PREFIX = "LUOGU-"
-AUTHOR = "彭老师"
 AUTH_PUBLIC = 1
 LANGUAGES = ["C", "C++", "Python3"]
 TAGS = ["洛谷", "顺序结构"]
@@ -411,7 +410,6 @@ def build() -> None:
 
         problem = {
             "auth": AUTH_PUBLIC,
-            "author": AUTHOR,
             "isRemote": False,
             "problemId": f"{PROBLEM_ID_PREFIX}{pid}",
             "description": fields["description"],
@@ -459,7 +457,6 @@ def build() -> None:
                 "memory_limit_mb": memory_limit,
                 "test_cases": 10,
                 "auth": AUTH_PUBLIC,
-                "author": AUTHOR,
                 "languages": ",".join(LANGUAGES),
                 "tags": ",".join(TAGS),
                 "source": problem["source"],

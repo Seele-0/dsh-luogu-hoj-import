@@ -69,7 +69,7 @@ def main() -> None:
         assert [x["output"] for x in data["samples"]] == [f"{i}.out" for i in range(1, 11)]
         p = data["problem"]
         assert p["problemId"] == f"LUOGU-{pid}"
-        assert p["author"] == "彭老师"
+        assert "author" not in p  # HOJ fills the author from the uploading account
         assert p["auth"] == 1
         assert p["type"] == 0
         assert p["difficulty"] == 0

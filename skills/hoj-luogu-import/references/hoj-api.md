@@ -37,7 +37,6 @@ problem_1000/
   "tags": ["洛谷", "顺序结构"],
   "problem": {
     "auth": 1,
-    "author": "彭老师",
     "isRemote": false,
     "problemId": "LUOGU-P1001",
     "title": "A+B Problem",
@@ -65,6 +64,8 @@ problem_1000/
 }
 ```
 
+示例有意省略 `problem.author`：HOJ 导入时若该字段为空，会把当前上传账号的用户名设为作者；若显式写了 `author`，则原样使用该值。
+
 字段要点：
 
 | 字段 | 值 / 说明 |
@@ -77,7 +78,7 @@ problem_1000/
 | `problem.timeLimit` / `memoryLimit` | 毫秒 / MB。洛谷 `limits.time[0]` 是毫秒；`limits.memory[0]` 是 KB，除以 1024（128000 KB→125 MB，256000→250，131072→128，524288→512）。 |
 | `problem.examples` | 洛谷原样例拼成 `<input>…</input><output>…</output>`；不要和 `samples` 混淆。样例 `input` 为“无”时改用空字符串，比如 B2002。 |
 | `problem.description/input/output/hint` | 原始 Markdown，去掉广告与洛谷站务内容；空字段要补。数学公式保留 `$…$`。 |
-| `problem.author` | 当前上传账号的用户名，这站是 `彭老师`。 |
+| `problem.author` | **不要写入**（省略该字段）。HOJ 导入时若 `author` 为空，会用当前上传账号的用户名补全作者；不要写固定用户名。 |
 | `problem.source` | `https://www.luogu.com.cn/problem/<pid>` |
 | `problem.judgeMode` / `problem.judgeCaseMode` | 两种题型都保持 `default`，按整题评测。OI 的其他子任务模式不用于本流程；不要写 `groupNum`，不拆 subtask。 |
 | 其它 | `stackLimit:128`、`ioScore:100`、`codeShare:true`、`openCaseResult:true`、`isRemoveEndBlank:true`、`isFileIO:false`；`userExtraFile`/`judgeExtraFile` 不用时省略。 |

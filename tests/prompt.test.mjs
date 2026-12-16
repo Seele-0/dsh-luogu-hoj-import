@@ -263,3 +263,12 @@ test('prompt limits a giant manifest listing and says so', () => {
   assert.match(prompt, /仅列出前 200 题，共 250 题/)
   assert.equal((prompt.match(/^\d+\. P\d+ Problem \d+（入门）$/gm) ?? []).length, 200)
 })
+
+test('prompt leaves problem.author unset so HOJ uses the uploading account', () => {
+  const prompt = buildImportPrompt({ run: trainingRun() })
+  assert.match(prompt, /`problem\.author` 不要写入/)
+  assert.match(prompt, /HOJ 导入时会用当前上传账号的用户名自动补全作者/)
+  assert.match(prompt, /每题 JSON 都不含 `problem\.author`/)
+  assert.doesNotMatch(prompt, /作者\s*`?彭老师/)
+  assert.doesNotMatch(prompt, /"author"\s*:/)
+})

@@ -37,6 +37,6 @@
 
 ## 本地校验之外
 
-- 导入后用 API 查回题面长度/作者/标签/语言与 N 个 cases，并从 `/api/file/download-testcase` 下载 ZIP 与本地逐字节比对。
+- 导入后用 API 查回题面长度/标签/语言与 N 个 cases，确认题目作者是当前上传账号的用户名，并从 `/api/file/download-testcase` 下载 ZIP 与本地逐字节比对。
 - 可选的最强校验：把参考代码提交到 HOJ，`status=0` 才算 Accepted（见 `hoj-api.md` 提交接口/8 秒间隔）。
 - 提交号、服务端返回信息建议保存在 `verification/` 下，方便追溯。
