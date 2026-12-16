@@ -1,0 +1,42 @@
+{
+  "name": "@dsh-local/view-59190c63-cf81-41c7-94fc-53bd944a6f64",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "洛谷官方题单/题号到五区联盟 HOJ 的 ZIP 导出面板：保持输入顺序生成并验证手动导入包，支持题型 ACM/OI、每题 5–20 个可调测试点（默认 10）、粘贴 HOJ 失败提示自动勾选排除、折叠文件路径/SHA/验证结果与历史记录。",
+  "engines": {
+    "dsh": "^0.3.0-rc.2"
+  },
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "cordis.patch.yml",
+    "lib",
+    "locale",
+    "skills",
+    "README.md",
+    "icon.svg",
+    "THIRD_PARTY_NOTICES.md"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-locale",
+        "@deepseek-ai/dsh-client-ui-layout",
+        "@deepseek-ai/dsh-client-ui-sidebar",
+        "@deepseek-ai/dsh-client-ui-workspace"
+      ]
+    }
+  }
+}
