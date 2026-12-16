@@ -10,38 +10,31 @@ window.__ModuleLoader__.load({
 
     const ZH = {
       'nav.title': '洛谷 → HOJ',
-      'page.kicker': "五区联盟 HOJ · ZIP 导出",
+      'page.kicker': "HOJ · ZIP 导出",
       'page.title': "洛谷题单 / 题号 → HOJ ZIP",
-      "page.description": "填写洛谷题单或题号，生成可直接上传的 HOJ ZIP 包。你手动导入，插件不会自动上传或修改 HOJ。",
+      "page.description": "填写洛谷题单或题号，生成可直接导入 HOJ 的 ZIP 包。",
       'page.refresh': '刷新',
       'page.refreshing': '刷新中…',
       'page.loadError': '无法读取本机记录：{message}',
-      'page.footer': "ZIP 只保存在本机，生成记录保存在 DSH 数据目录；手动把 ZIP 上传到 HOJ 后台即可。",
+      'page.footer': "ZIP 保存在本机，生成记录保存在 DSH 数据目录。",
       'form.title': "生成导入包",
       'form.subtitle': "先选择题单或题号，再读取洛谷清单并新建会话来生成、验证 ZIP。",
       'form.luoguLabel': '洛谷题单链接、题单编号或单个题号',
-      'form.teamLabel': '目标团队链接',
-      'form.teamOptional': '题单必填',
       'form.luoguPlaceholder': 'https://www.luogu.com.cn/training/100 或 P1001',
-      'form.teamPlaceholder': 'http://106.53.163.212/group/<gid>/contest',
       'form.luoguHelp': '支持洛谷官方题单 URL、纯数字题单编号，或单个题号（如 P1001、B2002）。',
-      'form.teamHelp': '题单会在该团队创建同名 ACM 公开团队比赛；单题只导入公开题库，不会创建比赛。',
-      'form.singleNoTeam': '单题导入不会创建团队比赛，填写的团队链接会被忽略。',
       'form.submit': "生成 ZIP 包",
       'form.submitting': "正在解析并启动…",
       'form.parsedTraining': "将生成题单 {id} 的 ZIP",
       'form.parsedProblem': "将生成题号 {pid} 的 ZIP",
       "form.errorLuoguRequired": "请输入洛谷题单号或题号。",
       "form.errorLuoguInvalid": "无法识别为洛谷题单号或题号。",
-      'form.errorTeamRequired': '题单导入需要在目标团队创建比赛，请填写团队链接。',
-      'form.errorTeamInvalid': '无法识别团队编号，链接应形如 http://106.53.163.212/group/<gid>/contest。',
       'steps.title': "生成方式",
       'steps.oneTitle': "1 · 解析清单",
       "steps.oneBody": "读取洛谷题单或题号，保留输入顺序和原题单顺序。",
       'steps.twoTitle': "2 · 生成与验证",
       "steps.twoBody": "新会话加载 hoj-luogu-import 技能，生成并验证题面、参考解与指定数量的测试点，打包成 ZIP。",
       'steps.threeTitle': "3 · 交付 ZIP",
-      'steps.threeBody': "只回传 ZIP 路径与验证结果，不会上传 HOJ 或创建比赛；你在 HOJ 后台手动导入。",
+      'steps.threeBody': "只回传 ZIP 路径与验证结果。",
       'history.title': '历史记录',
       'history.count': '{count} 条',
       'history.loading': '加载中…',
@@ -57,8 +50,6 @@ window.__ModuleLoader__.load({
       'status.ended': '已结束',
       'status.failed': '失败',
       'run.source': '洛谷原页',
-      'run.teamLink': '目标团队',
-      'run.gid': 'gid {gid}',
       'run.startedAt': '发起于 {time}',
       'run.openSession': '打开执行会话',
       'run.sessionMissing': '尚未创建执行会话',
@@ -82,11 +73,6 @@ window.__ModuleLoader__.load({
       'run.progress.none': '暂无活动记录。',
       'run.progress.errors': '错误',
       'run.result.title': "生成结果",
-      'run.result.contest': '团队比赛',
-      'run.result.contestMeta': 'cid {cid} · gid {gid} · ACM · 公开',
-      'run.result.openContest': '打开比赛',
-      'run.result.contestMissing': '回执没有提供比赛信息。',
-      'run.result.noContest': '本次只导入公开题库，没有创建比赛。',
       'run.result.mappings': "题目清单",
       'run.result.verification': '验证结果',
       'run.result.summary': '查看完整回复',
@@ -96,7 +82,6 @@ window.__ModuleLoader__.load({
       'run.result.col.pid': '洛谷题号',
       'run.result.col.problemId': 'HOJ 展示 ID',
       'run.result.col.hojId': '内部 ID',
-      'run.result.col.displayId': '比赛展示 ID',
       'run.result.col.reused': '复用已有',
       'run.result.col.verified': '验证',
       'run.result.yes': '是',
@@ -168,38 +153,31 @@ window.__ModuleLoader__.load({
 
     const EN = {
       'nav.title': 'Luogu → HOJ',
-      'page.kicker': "Wuqu Alliance HOJ · ZIP export",
+      'page.kicker': "HOJ · ZIP export",
       'page.title': "Luogu list / problem → HOJ ZIP",
-      "page.description": "Enter Luogu training lists or problem IDs to generate a ready-to-upload HOJ ZIP. You import it manually; the plugin never uploads or changes HOJ.",
+      "page.description": "Enter Luogu training lists or problem IDs to generate a ZIP ready to import into HOJ.",
       'page.refresh': 'Refresh',
       'page.refreshing': 'Refreshing…',
       'page.loadError': 'Could not read local history: {message}',
-      'page.footer': "Generated ZIP files stay on this machine and the run history is kept in the DSH data folder. Upload the ZIP to HOJ manually.",
+      'page.footer': "Generated ZIP files stay on this machine and the run history is kept in the DSH data folder.",
       'form.title': "Generate an import package",
       'form.subtitle': "Choose a training list or a problem, read the Luogu manifest, then start a new session to generate and verify the ZIP.",
       'form.luoguLabel': 'Luogu training link, training ID or single problem ID',
-      'form.teamLabel': 'Target team link',
-      'form.teamOptional': 'Required for a training list',
       'form.luoguPlaceholder': 'https://www.luogu.com.cn/training/100 or P1001',
-      'form.teamPlaceholder': 'http://106.53.163.212/group/<gid>/contest',
       'form.luoguHelp': 'Accepts a Luogu training URL, a numeric training ID, or a problem ID such as P1001 or B2002.',
-      'form.teamHelp': 'A list creates a same-named public ACM team contest in this team; a single problem only goes to the public bank.',
-      'form.singleNoTeam': 'A single problem creates no contest; the team link is ignored.',
       'form.submit': "Generate ZIP",
       'form.submitting': "Reading the input and starting…",
       'form.parsedTraining': "A ZIP for training {id} will be generated",
       'form.parsedProblem': "A ZIP for problem {pid} will be generated",
       "form.errorLuoguRequired": "Enter Luogu training IDs or problem IDs.",
       "form.errorLuoguInvalid": "Not a recognised Luogu training ID or problem ID.",
-      'form.errorTeamRequired': 'A training import needs the target team link before the contest can be created.',
-      'form.errorTeamInvalid': 'Could not recognise the team ID; use a link like http://106.53.163.212/group/<gid>/contest.',
       'steps.title': "How it works",
       'steps.oneTitle': "1 · Manifest",
       "steps.oneBody": "Reads the Luogu lists or problems, keeping input order and each original list order.",
       'steps.twoTitle': "2 · Generate and verify",
       "steps.twoBody": "A new session loads hoj-luogu-import, verifies statements, reference solutions and the chosen number of test cases, then packs a ZIP.",
       'steps.threeTitle': "3 · Deliver the ZIP",
-      'steps.threeBody': "Only the ZIP path and verification results come back. HOJ is not modified and no contest is created; you upload the ZIP manually.",
+      'steps.threeBody': "Only the ZIP path and verification results are returned.",
       'history.title': 'History',
       'history.count': '{count} runs',
       'history.loading': 'Loading…',
@@ -215,8 +193,6 @@ window.__ModuleLoader__.load({
       'status.ended': 'Ended',
       'status.failed': 'Failed',
       'run.source': 'Luogu page',
-      'run.teamLink': 'Target team',
-      'run.gid': 'gid {gid}',
       'run.startedAt': 'Started {time}',
       'run.openSession': 'Open run session',
       'run.sessionMissing': 'No session yet',
@@ -240,11 +216,6 @@ window.__ModuleLoader__.load({
       'run.progress.none': 'No activity recorded.',
       'run.progress.errors': 'Errors',
       'run.result.title': "Generation result",
-      'run.result.contest': 'Team contest',
-      'run.result.contestMeta': 'cid {cid} · gid {gid} · ACM · public',
-      'run.result.openContest': 'Open contest',
-      'run.result.contestMissing': 'The receipt did not provide contest details.',
-      'run.result.noContest': 'This run imported to the public bank only and created no contest.',
       'run.result.mappings': "Problems",
       'run.result.verification': 'Verification results',
       'run.result.summary': 'View full reply',
@@ -254,7 +225,6 @@ window.__ModuleLoader__.load({
       'run.result.col.pid': 'Luogu ID',
       'run.result.col.problemId': 'HOJ display ID',
       'run.result.col.hojId': 'Internal ID',
-      'run.result.col.displayId': 'Contest display ID',
       'run.result.col.reused': 'Reused',
       'run.result.col.verified': 'Verified',
       'run.result.yes': 'Yes',
@@ -663,19 +633,6 @@ textarea.lhi-excludePaste { min-height: 58px; padding: 7px 10px; font-size: 12px
   color: var(--dsw-alias-label-secondary);
 }
 .lhi-hint--error { color: var(--dsw-alias-state-error-primary); }
-.lhi-contest {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: flex-start;
-  gap: 10px;
-  padding: 11px 12px;
-  border: 1px solid var(--dsw-alias-border-l1);
-  border-radius: 9px;
-  background: var(--dsw-alias-bg-layer-2);
-}
-.lhi-contestTitle { font-size: 13.5px; font-weight: 600; line-height: 1.5; overflow-wrap: anywhere; }
-.lhi-contestMeta { margin-top: 2px; font-size: 12px; color: var(--dsw-alias-label-secondary); }
 .lhi-verification { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
 .lhi-verifyRow { display: flex; align-items: flex-start; gap: 8px; font-size: 12.5px; line-height: 1.55; }
 .lhi-verifyRow > span:last-child { min-width: 0; overflow-wrap: anywhere; }
@@ -924,9 +881,6 @@ textarea.lhi-input { min-height: 96px; height: auto; padding: 12px; line-height:
 .lhi-table tbody tr:hover { background: var(--dsw-alias-interactive-bg-hover); }
 .lhi-subTitle { margin: 24px 0 8px; font-size: 14px; line-height: 22px; }
 .lhi-hint { margin: 0 0 16px; padding: 12px 16px; border-radius: 8px; font-size: 14px; line-height: 22px; }
-.lhi-contest { gap: 16px; padding: 16px; border-radius: 8px; }
-.lhi-contestTitle { font-size: 14px; line-height: 22px; }
-.lhi-contestMeta { margin-top: 4px; font-size: 12px; line-height: 18px; }
 .lhi-details { margin-top: 24px; padding-top: 16px; }
 .lhi-details summary { font-size: 14px; line-height: 22px; }
 .lhi-rawText { font-size: 14px; line-height: 1.65; }
@@ -1372,20 +1326,6 @@ details[open] > .lhi-resultPanelSummary .lhi-resultPanelTitle::before { transfor
       return matched
     }
 
-    function teamLooksValid(raw) {
-      const text = String(raw ?? '').trim()
-      if (text === '') return false
-      if (/^\d+$/.test(text)) return Number(text) > 0
-      try {
-        const candidate = /^[a-zA-Z][a-zA-Z0-9+.-]*:\/\//.test(text) ? text : `http://${text}`
-        const url = new URL(candidate)
-        if (url.protocol !== 'http:' && url.protocol !== 'https:') return false
-        return /^\/group\/\d+(?:\/|$)/.test(url.pathname)
-      } catch {
-        return false
-      }
-    }
-
     function timeText(at, t, now = Date.now()) {
       const diff = Math.max(0, now - Number(at || 0))
       if (!Number.isFinite(diff) || diff < 60_000) return t('time.justNow')
@@ -1405,21 +1345,6 @@ details[open] > .lhi-resultPanelSummary .lhi-resultPanelTitle::before { transfor
       } catch {
         return ''
       }
-    }
-
-    function contestLink(run) {
-      const contest = run?.result?.contest
-      if (!contest) return null
-      if (typeof contest.url === 'string' && contest.url !== '') return contest.url
-      if (contest.cid !== null && contest.cid !== undefined && run?.request?.team?.url) {
-        try {
-          const teamUrl = new URL(run.request.team.url)
-          return `${teamUrl.origin}/group/${run.request.team.gid}/contest/${contest.cid}`
-        } catch {
-          return null
-        }
-      }
-      return null
     }
 
     function Spinner() {

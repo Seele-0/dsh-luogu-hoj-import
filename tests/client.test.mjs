@@ -137,6 +137,18 @@ test('every literal translation key used by the client exists in both dictionari
     assert.equal(dicts.en[removed], undefined, `removed en key: ${removed}`)
     assert.equal(source.includes(removed), false, `no stale UI usage: ${removed}`)
   }
+  for (const [name, dict] of [['zh', dicts.zh], ['en', dicts.en]]) {
+    const copy = Object.values(dict).join('\n')
+    for (const banned of [
+      '五区联盟', 'Wuqu', '不会上传', '不会创建团队', '不会自动上传',
+      'never uploads', 'creates a team contest',
+    ]) {
+      assert.equal(copy.includes(banned), false, `${name} copy avoids: ${banned}`)
+    }
+  }
+  assert.equal(source.includes('五区联盟'), false)
+  assert.equal(source.includes('Wuqu'), false)
+  assert.equal(source.includes('lhi-contest'), false)
   assert.match(source, /problemType/)
   assert.match(source, /onProblemTypeChange/)
   assert.ok(keys.size > 30, 'found translation usages')

@@ -60,6 +60,26 @@ test('locale metadata has a title and description in both languages', async () =
   }
 })
 
+test('user-facing package copy calls the platform HOJ and avoids upload/team disclaimers', async () => {
+  const files = [
+    'README.md', 'locale/zh.json', 'locale/en.json',
+    'skills/hoj-luogu-import/SKILL.md', 'skills/hoj-luogu-import/references/hoj-api.md',
+  ]
+  const copy = [pkg.description]
+  for (const file of files) copy.push(await readFile(path.join(root, file), 'utf8'))
+  const text = copy.join('\n')
+  for (const banned of [
+    '五区联盟', 'Wuqu Alliance', '不会自动上传', '不会创建团队比赛',
+    'never uploads', 'creates a team contest', 'panel never uploads',
+  ]) {
+    assert.equal(text.includes(banned), false, `public copy avoids: ${banned}`)
+  }
+  for (const locale of ['zh', 'en']) {
+    const json = JSON.parse(await readFile(path.join(root, 'locale', `${locale}.json`), 'utf8'))
+    assert.match(json.meta.title, /HOJ ZIP$/)
+  }
+})
+
 test('the original icon is a self-contained image without scripts', async () => {
   const icon = await readFile(path.join(root, 'icon.svg'), 'utf8')
   assert.match(icon, /^<svg[^>]+viewBox="0 0 36 36"/)
