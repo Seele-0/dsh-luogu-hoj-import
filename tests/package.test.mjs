@@ -60,10 +60,10 @@ test('locale metadata has a title and description in both languages', async () =
   }
 })
 
-test('user-facing package copy calls the platform HOJ and avoids upload/team disclaimers', async () => {
+test('user-facing package copy calls the platform HOJ and uses the ZIP-format reference', async () => {
   const files = [
     'README.md', 'locale/zh.json', 'locale/en.json',
-    'skills/hoj-luogu-import/SKILL.md', 'skills/hoj-luogu-import/references/hoj-api.md',
+    'skills/hoj-luogu-import/SKILL.md', 'skills/hoj-luogu-import/references/hoj-zip-format.md',
   ]
   const copy = [pkg.description]
   for (const file of files) copy.push(await readFile(path.join(root, file), 'utf8'))
@@ -82,7 +82,7 @@ test('user-facing package copy calls the platform HOJ and avoids upload/team dis
 
 test('skill guidance leaves problem.author to the uploading HOJ account', async () => {
   const skill = await readFile(path.join(root, 'skills/hoj-luogu-import/SKILL.md'), 'utf8')
-  const api = await readFile(path.join(root, 'skills/hoj-luogu-import/references/hoj-api.md'), 'utf8')
+  const api = await readFile(path.join(root, 'skills/hoj-luogu-import/references/hoj-zip-format.md'), 'utf8')
   const buildTemplate = await readFile(path.join(root, 'skills/hoj-luogu-import/references/templates/build_dataset.py'), 'utf8')
   const verifyTemplate = await readFile(path.join(root, 'skills/hoj-luogu-import/references/templates/verify_dataset.py'), 'utf8')
   assert.match(skill, /不要写入 `problem\.author`/)
@@ -91,6 +91,27 @@ test('skill guidance leaves problem.author to the uploading HOJ account', async 
   assert.equal(buildTemplate.includes('AUTHOR = '), false)
   assert.match(verifyTemplate, /assert "author" not in p/)
   assert.equal(skill.includes('作者 `彭老师`'), false)
+})
+
+test('bundled skill describes only the local ZIP workflow and has no obsolete API references', async () => {
+  const skillRoot = path.join(root, 'skills/hoj-luogu-import')
+  const entries = await readdir(skillRoot, { recursive: true, withFileTypes: true })
+  const files = entries
+    .filter(entry => entry.isFile())
+    .map(entry => path.join(entry.parentPath, entry.name))
+  const docs = []
+  for (const file of files) {
+    if (/\.(?:md|py)$/.test(file)) docs.push(await readFile(file, 'utf8'))
+  }
+  const text = docs.join('\n')
+  await assert.rejects(access(path.join(skillRoot, 'references/hoj-api.md')))
+  await assert.rejects(access(path.join(skillRoot, 'references/browser-automation.md')))
+  for (const obsolete of ['自动导入', '团队比赛', '提交评测', '上传或修改 HOJ', '/api/submit', '\n## 2. 导入后核对', 'browser-automation.md', 'hoj-api.md']) {
+    assert.equal(text.includes(obsolete), false, `skill docs avoid obsolete guidance: ${JSON.stringify(obsolete)}`)
+  }
+  assert.match(text, /hoj-zip-format\.md/)
+  assert.match(text, /只生成可手动导入 HOJ 的 ZIP/)
+  assert.equal(/https?:\/\/\d{1,3}(?:\.\d{1,3}){3}/.test(text), false)
 })
 
 test('the original icon is a self-contained image without scripts', async () => {

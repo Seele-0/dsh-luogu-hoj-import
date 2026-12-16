@@ -7,7 +7,6 @@ import {
   LuoguFetchError,
   parseLuoguInput,
   parseLuoguInputs,
-  parseTeamLink,
 } from '../lib/luogu.js'
 
 test('parseLuoguInput recognises training URLs, training IDs and problem IDs', () => {
@@ -32,20 +31,6 @@ test('parseLuoguInput recognises training URLs, training IDs and problem IDs', (
   assert.equal(parseLuoguInput('https://example.com/training/100').ok, false)
   assert.equal(parseLuoguInput('https://www.luogu.com.cn/problem/').ok, false)
   assert.equal(parseLuoguInput('https://www.luogu.com.cn/training/100/solutions').value.kind, 'training')
-})
-
-test('parseTeamLink extracts gid and a canonical contest URL', () => {
-  assert.deepEqual(parseTeamLink('http://106.53.163.212/group/1234/contest'), {
-    ok: true,
-    value: { gid: 1234, url: 'http://106.53.163.212/group/1234/contest' },
-  })
-  assert.equal(parseTeamLink('http://106.53.163.212/group/1234').value.gid, 1234)
-  assert.equal(parseTeamLink('106.53.163.212/group/88/contest').value.url, 'http://106.53.163.212/group/88/contest')
-  assert.equal(parseTeamLink('1234').value.url, 'http://106.53.163.212/group/1234/contest')
-  assert.deepEqual(parseTeamLink(''), { ok: true, value: null })
-  assert.deepEqual(parseTeamLink(undefined), { ok: true, value: null })
-  assert.equal(parseTeamLink('https://example.org/team/1234').ok, false)
-  assert.equal(parseTeamLink('0').ok, false)
 })
 
 test('canonicalProblemId and difficultyLabel keep their Luogu meaning', () => {

@@ -84,7 +84,7 @@ const receipt = {
   zipSha256: 'abcdef0123456789',
   problemCount: 1,
   testCaseCount: 10,
-  contest: { cid: 88, title: '【入门1】顺序结构', url: 'http://106.53.163.212/group/1234/contest/88' },
+  contest: { cid: 88, title: '【入门1】顺序结构', url: 'https://hoj.example/group/1234/contest/88' },
   problems: [
     { pid: 'P1001', problemId: 'LUOGU-P1001', title: 'A+B Problem', hojId: 5102, contestDisplayId: 'A', reused: false, verified: true },
   ],
