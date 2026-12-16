@@ -283,13 +283,13 @@ test('createRun merges multiple lists in input order, keeps original list order 
     assert.equal(run.manifest.problemCount, 3)
     assert.equal(run.manifest.inputProblemCount, 4)
     assert.equal(run.manifest.duplicateProblemCount, 1)
-    // Both lists keep their original order; no difficulty sorting, and the
-    // duplicate P9002 is kept only at its first occurrence.
+    // Both lists keep their original order; the duplicate P9002 is kept only
+    // at its first occurrence.
     assert.deepEqual(run.manifest.problems.map(problem => problem.pid), ['P9001', 'P9002', 'P9003'])
     assert.match(prompts[0].content[0].text, /输入数量：2/)
     assert.match(prompts[0].content[0].text, /1\. 题单 201｜【入门3】循环结构｜/)
     assert.match(prompts[0].content[0].text, /2\. 题单 202｜【入门4】数组｜/)
-    assert.match(prompts[0].content[0].text, /不要按难度排序/)
+    assert.match(prompts[0].content[0].text, /最终 ZIP 的题目次序与 manifest 按这个顺序/)
     assert.match(prompts[0].content[0].text, /hoj_luogu_batch\.zip/)
     assert.match(prompts[0].content[0].text, /题目类型：OI/)
     assert.match(prompts[0].content[0].text, /`problem\.type` 写 `1`/)

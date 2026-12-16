@@ -50,8 +50,7 @@ test('training prompt is ZIP-only, keeps list order, carries the mapping and rec
   assert.equal(prompt.includes('自动导入'), false)
   assert.equal(prompt.includes('hoj-api.md'), false)
   assert.match(prompt, /references\/hoj-zip-format\.md/)
-  assert.match(prompt, /不要按难度排序/)
-  assert.doesNotMatch(prompt, /按洛谷难度从低到高|difficulty 数值从低到高|按难度升序打包/)
+  assert.match(prompt, /最终 ZIP 的题目次序与 manifest 按这个顺序/)
   assert.ok(prompt.includes('1. 题单 100｜【入门1】顺序结构｜https://www.luogu.com.cn/training/100'))
   assert.ok(prompt.includes('1. B2002 Hello,World!（入门）'))
   assert.ok(prompt.includes('2. P1001 A+B Problem（入门）'))
@@ -111,7 +110,7 @@ test('batch prompt accepts multiple training lists or problem IDs and keeps thei
   assert.ok(prompt.includes('3. 题号 P1001｜P1001 A+B Problem｜'))
   assert.match(prompt, /hoj_luogu_batch\.zip/)
   assert.match(prompt, /只生成 ZIP/)
-  assert.match(prompt, /不要按难度排序/)
+  assert.match(prompt, /最终 ZIP 的题目次序与 manifest 按这个顺序/)
   assert.match(prompt, /跨输入出现的同一洛谷题号只保留第一次出现/)
 })
 

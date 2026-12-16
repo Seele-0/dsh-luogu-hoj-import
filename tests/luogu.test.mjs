@@ -99,7 +99,7 @@ test('fetchLuoguManifest follows the Luogu cookie self-redirect and builds a tra
   assert.equal(manifest.kind, 'training')
   assert.equal(manifest.title, '【入门1】顺序结构')
   assert.equal(manifest.problemCount, 2)
-  // The list order is kept; no difficulty sorting is applied.
+  // The list order is kept.
   assert.deepEqual(manifest.problems.map(problem => problem.pid), ['B2002', 'P1001'])
   assert.equal(manifest.problems[0].difficultyLabel, '普及−')
   assert.equal(manifest.problems[1].difficultyLabel, '入门')
