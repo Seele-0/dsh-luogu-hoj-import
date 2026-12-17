@@ -134,7 +134,7 @@ test('every literal translation key used by the client exists in both dictionari
   }
   for (const removed of [
     'form.problemTypeHelp', 'run.exclude.hint', 'run.result.manualHint',
-    'pick.subtitle', 'pick.source',
+    'pick.subtitle', 'pick.source', 'pick.errorNone', 'pick.hint',
   ]) {
     assert.equal(dicts.zh[removed], undefined, `removed zh key: ${removed}`)
     assert.equal(dicts.en[removed], undefined, `removed en key: ${removed}`)
@@ -176,7 +176,7 @@ test('client shows a parsed-problem picker, selects everything by default and ge
   assert.match(source, /const handleConfirm = async \(\) => \{/)
   assert.match(source, /const ordered = preview\.manifest\.problems\s+\.filter\(problem => chosen\.has\(problem\.pid\)\)\s+\.map\(problem => problem\.pid\)/)
   assert.match(source, /requestJson\(apiUrl\('runs'\), \{[\s\S]*?selectedPids: ordered,/)
-  assert.match(source, /if \(ordered\.length === 0\) \{[\s\S]*?setPreviewError\(t\('pick\.errorNone'\)\)/)
+  assert.match(source, /if \(ordered\.length === 0\) return/)
 
   const pickerStart = source.indexOf('function PreviewPicker')
   const pickerEnd = source.indexOf('function ProgressCard', pickerStart)
@@ -195,7 +195,6 @@ test('client shows a parsed-problem picker, selects everything by default and ge
   assert.match(picker, /checked: selectedSet\.has\(problem\.pid\)/)
   assert.match(picker, /onChange: \(\) => onToggleProblem\(problem\.pid\)/)
   assert.match(picker, /disabled: submitting \|\| allSelected/)
-  assert.match(picker, /t\('pick\.errorNone'\)/)
   assert.match(picker, /t\('pick\.confirming'\)/)
   assert.match(picker, /t\('pick\.confirm'\)/)
   assert.match(source, /\.lhi-pickCheck \{/)

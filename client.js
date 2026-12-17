@@ -142,8 +142,6 @@ window.__ModuleLoader__.load({
       "pick.choose": "选择 {pid}",
       "pick.confirm": "生成所选题目的 ZIP",
       "pick.confirming": "正在生成…",
-      "pick.errorNone": "请至少选择一道要导入的题目。",
-      "pick.hint": "可逐题勾选；至少要保留一道题。",
     }
 
     const EN = {
@@ -280,8 +278,6 @@ window.__ModuleLoader__.load({
       "pick.choose": "Select {pid}",
       "pick.confirm": "Generate ZIP for selected problems",
       "pick.confirming": "Generating…",
-      "pick.errorNone": "Select at least one problem to import.",
-      "pick.hint": "Tick individual problems as needed; keep at least one selected.",
     }
 
     const CSS_TEXT = `
@@ -584,7 +580,6 @@ textarea.lhi-input { height: auto; min-height: 78px; padding: 8px 11px; resize: 
 .lhi-pickCard { margin-top: 16px; }
 .lhi-pickCount { font-size: 12.5px; line-height: 20px; font-weight: 600; white-space: nowrap; }
 .lhi-pickToolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-start; gap: 8px 10px; margin: 0 0 10px; }
-.lhi-pickHint { margin: 0; font-size: 12px; line-height: 1.55; color: var(--dsw-alias-label-secondary); overflow-wrap: anywhere; }
 .lhi-pickFooter { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-start; gap: 10px 12px; margin-top: 12px; }
 .lhi-pickError { margin: 8px 0 0; }
 .lhi-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12px; }
@@ -1470,7 +1465,6 @@ details[open] > .lhi-resultPanelSummary .lhi-resultPanelTitle::before { transfor
             type: 'button', className: 'lhi-btn lhi-btn--small',
             onClick: onClearSelection, disabled: submitting || selectedCount === 0,
           }, t('pick.clear')),
-          h('p', { className: 'lhi-pickHint' }, t('pick.hint')),
         ),
         h('div', { className: 'lhi-tableWrap' },
           h('table', { className: 'lhi-table', 'aria-label': t('pick.title') },
@@ -1503,9 +1497,6 @@ details[open] > .lhi-resultPanelSummary .lhi-resultPanelTitle::before { transfor
             ),
           ),
         ),
-        selectedCount === 0
-          ? h('p', { className: 'lhi-fieldError', role: 'status' }, t('pick.errorNone'))
-          : null,
         error !== null && error !== undefined && error !== ''
           ? h('p', { className: 'lhi-fieldError lhi-pickError', role: 'alert' }, error)
           : null,
@@ -1974,10 +1965,7 @@ details[open] > .lhi-resultPanelSummary .lhi-resultPanelTitle::before { transfor
         const ordered = preview.manifest.problems
           .filter(problem => chosen.has(problem.pid))
           .map(problem => problem.pid)
-        if (ordered.length === 0) {
-          setPreviewError(t('pick.errorNone'))
-          return
-        }
+        if (ordered.length === 0) return
         const trimmedCount = testCaseCount.trim()
         setSubmitting(true)
         setPreviewError(null)
