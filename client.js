@@ -135,7 +135,6 @@ window.__ModuleLoader__.load({
       "form.errorTestCaseCount": "测试点数量必须是 5–20 的整数。",
       "run.testCaseCount": "测试点：每题 {count} 个",
       "pick.title": "选择要导入的题目",
-      "pick.subtitle": "默认全部勾选。取消勾选不想导入的题目，确认后才会生成 ZIP。",
       "pick.selected": "已选 {selected} / {total} 题",
       "pick.selectAll": "全选",
       "pick.clear": "取消全选",
@@ -145,7 +144,6 @@ window.__ModuleLoader__.load({
       "pick.confirming": "正在生成…",
       "pick.errorNone": "请至少选择一道要导入的题目。",
       "pick.hint": "可逐题勾选；至少要保留一道题。",
-      "pick.source": "解析结果：{title}",
     }
 
     const EN = {
@@ -275,7 +273,6 @@ window.__ModuleLoader__.load({
       "form.errorTestCaseCount": "Test cases per problem must be a whole number from 5 to 20.",
       "run.testCaseCount": "Test cases: {count} per problem",
       "pick.title": "Choose problems to import",
-      "pick.subtitle": "All problems are ticked by default. Untick any you do not want, then confirm to generate the ZIP.",
       "pick.selected": "{selected} of {total} selected",
       "pick.selectAll": "Select all",
       "pick.clear": "Clear selection",
@@ -285,7 +282,6 @@ window.__ModuleLoader__.load({
       "pick.confirming": "Generating…",
       "pick.errorNone": "Select at least one problem to import.",
       "pick.hint": "Tick individual problems as needed; keep at least one selected.",
-      "pick.source": "Parsed result: {title}",
     }
 
     const CSS_TEXT = `
@@ -586,8 +582,6 @@ textarea.lhi-input { height: auto; min-height: 78px; padding: 8px 11px; resize: 
 .lhi-pickCheck { width: 16px; height: 16px; accent-color: var(--dsw-alias-brand-primary); cursor: pointer; }
 .lhi-pickCheck:focus-visible { outline: 2px solid var(--dsw-alias-brand-primary); outline-offset: 2px; }
 .lhi-pickCard { margin-top: 16px; }
-.lhi-pickSub { margin: 4px 0 0; }
-.lhi-pickSource { margin: 4px 0 0; font-size: 12px; line-height: 1.55; color: var(--dsw-alias-label-secondary); overflow-wrap: anywhere; }
 .lhi-pickCount { font-size: 12.5px; line-height: 20px; font-weight: 600; white-space: nowrap; }
 .lhi-pickToolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-start; gap: 8px 10px; margin: 0 0 10px; }
 .lhi-pickHint { margin: 0; font-size: 12px; line-height: 1.55; color: var(--dsw-alias-label-secondary); overflow-wrap: anywhere; }
@@ -1456,7 +1450,6 @@ details[open] > .lhi-resultPanelSummary .lhi-resultPanelTitle::before { transfor
       const selectedSet = new Set(Array.isArray(selectedPids) ? selectedPids : [])
       const selectedCount = problems.filter(problem => selectedSet.has(problem.pid)).length
       const allSelected = problems.length > 0 && selectedCount === problems.length
-      const title = preview.title || manifest.title || ''
       return h('section', {
         className: 'lhi-card lhi-pickCard', id: 'lhi-picker',
         'aria-labelledby': 'lhi-pick-title',
@@ -1464,8 +1457,6 @@ details[open] > .lhi-resultPanelSummary .lhi-resultPanelTitle::before { transfor
         h('div', { className: 'lhi-cardHead' },
           h('div', { style: { minWidth: 0 } },
             h('h2', { id: 'lhi-pick-title', className: 'lhi-cardTitle' }, t('pick.title')),
-            h('p', { className: 'lhi-cardSub lhi-pickSub' }, t('pick.subtitle')),
-            title ? h('p', { className: 'lhi-pickSource' }, t('pick.source', { title })) : null,
           ),
           h('span', { className: 'lhi-pickCount', role: 'status' },
             t('pick.selected', { selected: selectedCount, total: problems.length })),

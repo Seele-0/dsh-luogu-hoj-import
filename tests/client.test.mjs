@@ -132,7 +132,10 @@ test('every literal translation key used by the client exists in both dictionari
     assert.ok(dicts.zh[key], `missing zh key: ${key}`)
     assert.ok(dicts.en[key], `missing en key: ${key}`)
   }
-  for (const removed of ['form.problemTypeHelp', 'run.exclude.hint', 'run.result.manualHint']) {
+  for (const removed of [
+    'form.problemTypeHelp', 'run.exclude.hint', 'run.result.manualHint',
+    'pick.subtitle', 'pick.source',
+  ]) {
     assert.equal(dicts.zh[removed], undefined, `removed zh key: ${removed}`)
     assert.equal(dicts.en[removed], undefined, `removed en key: ${removed}`)
     assert.equal(source.includes(removed), false, `no stale UI usage: ${removed}`)
@@ -180,7 +183,6 @@ test('client shows a parsed-problem picker, selects everything by default and ge
   assert.ok(pickerStart > 0 && pickerEnd > pickerStart)
   const picker = source.slice(pickerStart, pickerEnd)
   assert.match(picker, /t\('pick\.title'\)/)
-  assert.match(picker, /t\('pick\.subtitle'\)/)
   assert.match(picker, /t\('pick\.selected', \{ selected: selectedCount, total: problems\.length \}\)/)
   assert.match(picker, /t\('pick\.selectAll'\)/)
   assert.match(picker, /t\('pick\.clear'\)/)
