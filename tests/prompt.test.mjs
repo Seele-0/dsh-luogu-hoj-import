@@ -130,39 +130,40 @@ test('OI prompt sets HOJ type 1 and gives every test case a 10-point score', () 
   assert.ok(!prompt.includes('samples` 每项只写'))
 })
 
-test('regenerated prompt lists cumulative exclusions, keeps OI settings and avoids overwriting the old ZIP', () => {
+test('selected-subset prompt limits work to the chosen problems and reports the withheld count', () => {
   const run = trainingRun()
   run.input.problemType = 'oi'
   run.request.problemType = 'oi'
-  const excluded = run.manifest.problems.shift()
+  run.input.testCaseCount = 6
+  run.request.testCaseCount = 6
+  const chosen = run.manifest.problems[1]
+  run.manifest.problems = [chosen]
+  run.manifest.availableProblemCount = 2
+  run.manifest.unselectedProblemCount = 1
   run.manifest.problemCount = 1
-  run.manifest.excludedProblems = [{ ...excluded, pid: 'b2002' }]
-  run.manifest.excludedPids = ['b2002']
-  run.manifest.excludedProblemCount = 1
-  run.request.excludedPids = ['b2002']
-  run.request.sourceRunId = 'run-source'
+  run.request.selectedPids = ['P1001']
+  run.input.selectedPids = ['P1001']
   const prompt = buildImportPrompt({ run })
   assert.ok(prompt.includes('题目类型：OI（HOJ `problem.type` = 1）'))
-  assert.ok(prompt.includes('- 需排除的题目数：1'))
-  assert.ok(prompt.includes('- 需排除的洛谷题号：B2002'))
-  assert.ok(prompt.includes('## 排除已在 HOJ 题库出现的题目（本次为重新生成）'))
-  assert.ok(prompt.includes('要排除的洛谷题号（累计，共 1 题）：B2002'))
-  assert.ok(prompt.includes('本次只导出剩余的 1 题'))
-  assert.ok(prompt.includes('**必须逐题跳过所有排除题号**'))
-  assert.ok(prompt.includes('最终 ZIP、`manifest.csv`、`README.md`、验证计数和最终回执都只包含剩余题目'))
-  assert.ok(prompt.includes('原 ZIP 和已有产物保留不动'))
-  assert.ok(prompt.includes('hoj_luogu_training_100_excluded_1.zip'))
-  assert.equal(prompt.includes('hoj_luogu_training_100.zip'), false)
-  assert.ok(prompt.includes('1. **核对清单。** 先按「需排除的洛谷题号」逐题跳过排除项'))
-  assert.ok(prompt.includes('**排除后额外核对：** 最终题目清单、ZIP、计数和回执均不得出现排除题号（B2002）'))
-  assert.ok(prompt.includes('已按洛谷题号去重；已排除 1 题'))
+  assert.match(prompt, /解析出的题目总数：2/)
+  assert.match(prompt, /本次导入的题目数：1/)
+  assert.match(prompt, /未勾选（不导入）的题目数：1/)
+  assert.match(prompt, /## 只处理用户勾选的题目/)
+  assert.match(prompt, /用户已从解析出的 2 题中选定 1 题/)
+  assert.match(prompt, /本次有 1 题未勾选，请严格只导出清单中的 1 题/)
+  assert.match(prompt, /选择范围核对/)
+  assert.match(prompt, /附录：用户选中的题目清单（共 1 题；保持输入顺序和原题单顺序；已按洛谷题号去重；只处理这些题目）/)
   assert.match(prompt, /^1\. P1001 A\+B Problem（入门）$/m)
-  assert.equal((prompt.match(/^1\. P1001 A\+B Problem（入门）$/gm) ?? []).length, 1)
-  assert.doesNotMatch(prompt, /^\d+\. B2002 /m)
-  // The source list remains in "输入明细", but only the single remaining
-  // problem is fetched/generated. B2002 must appear as an exclusion, not a task.
-  assert.ok(prompt.includes('合并后的题目数：1'))
-  assert.match(prompt, /本次只导出剩余的 1 题[\s\S]*?绝不能包含排除题号/)
+  assert.equal(prompt.includes('B2002 Hello,World!'), false)
+  assert.equal(prompt.includes('B2002 Hello,World!（入门）'), false)
+  assert.ok(!prompt.includes('排除'))
+  assert.ok(!prompt.includes('_excluded_'))
+
+  const all = buildImportPrompt({ run: trainingRun() })
+  assert.match(all, /解析出的题目总数：2/)
+  assert.match(all, /本次导入的题目数：2/)
+  assert.ok(!all.includes('未勾选（不导入）的题目数'))
+  assert.ok(all.includes('用户已从解析出的 2 题中选定 2 题'))
 })
 
 test('normalizeProblemType defaults to ACM and rejects unsupported values', () => {

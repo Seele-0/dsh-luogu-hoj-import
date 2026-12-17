@@ -160,53 +160,56 @@ test('client source has no top-level side effects besides registering the factor
   assert.equal(source.includes('eval('), false)
 })
 
-test('client wires exclusion checkboxes to a regenerate request and resets them per record', () => {
-  assert.match(source, /sourceRunId, excludePids/)
-  assert.match(source, /onToggleProblem\(problem\.pid\)/)
-  assert.match(source, /selectedSet\.has\(problem\.pid\)/)
-  assert.match(source, /t\('run\.exclude\.action'\)/)
-  assert.match(source, /t\('run\.exclude\.applied'/)
-  assert.match(source, /runExcludedCount\(run\) > 0/)
-  assert.match(source, /key: selected\.id/)
+test('client shows a parsed-problem picker, selects everything by default and generates only after confirmation', () => {
+  assert.match(source, /const \[preview, setPreview\] = useState\(null\)/)
+  assert.match(source, /const \[selectedPids, setSelectedPids\] = useState\(\[\]\)/)
+  assert.match(source, /const \[previewError, setPreviewError\] = useState\(null\)/)
+  assert.match(source, /requestJson\(apiUrl\('preview'\), \{/)
+  assert.match(source, /setSelectedPids\(nextPreview\.manifest\.problems\.map\(problem => problem\.pid\)\)/)
+  assert.match(source, /h\(PreviewPicker, \{/)
+  assert.match(source, /const handleToggleProblem = \(pid\) => \{/)
+  assert.match(source, /const handleSelectAll = \(\) => \{/)
+  assert.match(source, /const handleClearSelection = \(\) => \{/)
+  assert.match(source, /const handleConfirm = async \(\) => \{/)
+  assert.match(source, /const ordered = preview\.manifest\.problems\s+\.filter\(problem => chosen\.has\(problem\.pid\)\)\s+\.map\(problem => problem\.pid\)/)
+  assert.match(source, /requestJson\(apiUrl\('runs'\), \{[\s\S]*?selectedPids: ordered,/)
+  assert.match(source, /if \(ordered\.length === 0\) \{[\s\S]*?setPreviewError\(t\('pick\.errorNone'\)\)/)
+
+  const pickerStart = source.indexOf('function PreviewPicker')
+  const pickerEnd = source.indexOf('function ProgressCard', pickerStart)
+  assert.ok(pickerStart > 0 && pickerEnd > pickerStart)
+  const picker = source.slice(pickerStart, pickerEnd)
+  assert.match(picker, /t\('pick\.title'\)/)
+  assert.match(picker, /t\('pick\.subtitle'\)/)
+  assert.match(picker, /t\('pick\.selected', \{ selected: selectedCount, total: problems\.length \}\)/)
+  assert.match(picker, /t\('pick\.selectAll'\)/)
+  assert.match(picker, /t\('pick\.clear'\)/)
+  assert.match(picker, /t\('pick\.choose', \{ pid: problem\.pid \}\)/)
+  assert.match(picker, /onClick: onSelectAll/)
+  assert.match(picker, /onClick: onClearSelection/)
+  assert.match(picker, /onClick: onConfirm/)
+  assert.match(picker, /disabled: submitting \|\| selectedCount === 0,\s+onClick: onConfirm,/)
+  assert.match(picker, /type: 'checkbox'/)
+  assert.match(picker, /checked: selectedSet\.has\(problem\.pid\)/)
+  assert.match(picker, /onChange: \(\) => onToggleProblem\(problem\.pid\)/)
+  assert.match(picker, /disabled: submitting \|\| allSelected/)
+  assert.match(picker, /t\('pick\.errorNone'\)/)
+  assert.match(picker, /t\('pick\.confirming'\)/)
+  assert.match(picker, /t\('pick\.confirm'\)/)
+  assert.match(source, /\.lhi-pickCheck \{/)
+  assert.match(source, /\.lhi-pickToolbar \{[\s\S]*?justify-content: flex-start/)
 })
 
-test('pasted HOJ duplicate list parses LUOGU ids, deduplicates and matches manifest problems', () => {
+test('client no longer offers pasted HOJ error auto-selection or exclusion regeneration', () => {
   const module = registration.factory(() => fakeReact)
-  const { parseHojDuplicatePids, matchHojDuplicatePids } = module.helpers
-  const sample = '[导入结果] 成功数：0, 失败数：35, 重复失败的题目ID：[LUOGU-P2141, LUOGU-P5731, LUOGU-P5730, LUOGU-P5015, LUOGU-P1554, LUOGU-P1598, LUOGU-P1553, LUOGU-P1597, LUOGU-P1614, LUOGU-P5733, LUOGU-P5732, LUOGU-P5734, LUOGU-P1308, LUOGU-P1428, LUOGU-P5729, LUOGU-P1161, LUOGU-P1320, LUOGU-P2550, LUOGU-P1125, LUOGU-P1047, LUOGU-P5728, LUOGU-P2911, LUOGU-P1321, LUOGU-P5727, LUOGU-P1200, LUOGU-P3741, LUOGU-P2615, LUOGU-P1603, LUOGU-P1427, LUOGU-P1789, LUOGU-P1205, LUOGU-P1765, LUOGU-P1914, LUOGU-P1957, LUOGU-P1319]'
-  const pids = parseHojDuplicatePids(sample)
-  assert.equal(pids.length, 35)
-  assert.equal(pids[0], 'P2141')
-  assert.ok(pids.every(pid => /^P\d+$/.test(pid)))
-
-  assert.deepEqual(
-    parseHojDuplicatePids('重复失败的题目ID：[LUOGU-P2141, luogu-p2141, LUOGU-P5731]'),
-    ['P2141', 'P5731'],
-  )
-  assert.deepEqual(
-    parseHojDuplicatePids('重复失败的题目ID：[P2141, P5731，p2141]'),
-    ['P2141', 'P5731'],
-  )
-  assert.deepEqual(parseHojDuplicatePids('错误：网络异常'), [])
-  assert.deepEqual(parseHojDuplicatePids(''), [])
-
-  const problems = [{ pid: 'P5731' }, { pid: 'P1000' }, { pid: 'P2141' }]
-  assert.deepEqual(matchHojDuplicatePids(sample, problems), ['P5731', 'P2141'])
-  assert.deepEqual(matchHojDuplicatePids('重复失败的题目ID：[LUOGU-P9999]', problems), [])
-  assert.deepEqual(matchHojDuplicatePids('', problems), [])
-})
-
-test('client auto-selects matched duplicate problems from pasted HOJ errors and guards all-selected state', () => {
-  assert.match(source, /const \[hojErrorText, setHojErrorText\] = useState\(''\)/)
-  assert.match(source, /const matchedPids = matchHojDuplicatePids\(value, problems\)/)
-  assert.match(source, /setExcludePids\(previous => \{/)
-  assert.match(source, /const allSelected = problems\.length > 0 && problems\.every\(problem => selectedSet\.has\(problem\.pid\)\)/)
-  assert.match(source, /disabled: selectedPids\.length === 0 \|\| regenerating \|\| allSelected/)
-  assert.match(source, /t\('run\.exclude\.pasteLabel'\)/)
-  assert.match(source, /t\('run\.exclude\.pasteMatched'/)
-  assert.match(source, /t\('run\.exclude\.allSelected'/)
-  assert.match(source, /t\('run\.exclude\.clear'\)/)
-  assert.match(source, /onClearSelection: clearSelection/)
+  assert.deepEqual(Object.keys(module.helpers).sort(), ['runTestCaseCount'])
+  for (const removed of [
+    'parseHojDuplicatePids', 'matchHojDuplicatePids', 'hojErrorText', 'sourceRunId',
+    'excludePids', 'run.exclude', 'regenerateRun', 'handleRegenerate',
+    'LUOGU-', '粘贴 HOJ', '重复失败',
+  ]) {
+    assert.equal(source.includes(removed), false, `removed flow is absent: ${removed}`)
+  }
 })
 
 test('client shows mode-specific input examples and a compact result card without repeating the manifest', () => {

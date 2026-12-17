@@ -17,13 +17,13 @@ window.__ModuleLoader__.load({
       'page.refreshing': '刷新中…',
       'page.loadError': '无法读取本机记录：{message}',
       'page.footer': "ZIP 保存在本机，生成记录保存在 DSH 数据目录。",
-      'form.title': "生成导入包",
-      'form.subtitle': "先选择题单或题号，再读取洛谷清单并新建会话来生成、验证 ZIP。",
+      'form.title': "选择题目",
+      'form.subtitle': "填写题单或题号，点击「解析题目」后勾选要导入的题目。",
       'form.luoguLabel': '洛谷题单链接、题单编号或单个题号',
       'form.luoguPlaceholder': 'https://www.luogu.com.cn/training/100 或 P1001',
       'form.luoguHelp': '支持洛谷官方题单 URL、纯数字题单编号，或单个题号（如 P1001、B2002）。',
-      'form.submit': "生成 ZIP 包",
-      'form.submitting': "正在解析并启动…",
+      'form.submit': "解析题目",
+      'form.submitting': "正在解析…",
       'form.parsedTraining': "将生成题单 {id} 的 ZIP",
       'form.parsedProblem': "将生成题号 {pid} 的 ZIP",
       "form.errorLuoguRequired": "请输入洛谷题单号或题号。",
@@ -134,21 +134,18 @@ window.__ModuleLoader__.load({
       "form.testCaseCountHelp": "默认 10，可输入 5–20 的整数。",
       "form.errorTestCaseCount": "测试点数量必须是 5–20 的整数。",
       "run.testCaseCount": "测试点：每题 {count} 个",
-      "history.excluded": "排除 {count} 题",
-      "run.exclude.col": "排除",
-      "run.exclude.choose": "排除 {pid}",
-      "run.exclude.pasteLabel": "粘贴 HOJ 导入失败信息（自动勾选重复题号）",
-      "run.exclude.pastePlaceholder": "例：[导入结果] 成功数：0, 失败数：35, 重复失败的题目ID：[LUOGU-P2141, LUOGU-P5731, ...]",
-      "run.exclude.pasteEmpty": "没有从粘贴内容里识别到题号。请粘贴包含「重复失败的题目ID：[LUOGU-P...]」的完整 HOJ 提示。",
-      "run.exclude.pasteNoMatch": "已识别 {parsed} 个题号，但当前记录中没有匹配的剩余题目（可能此前已排除或属于其他记录）。",
-      "run.exclude.pasteMatched": "已识别 {parsed} 个题号：匹配当前记录 {matched} 题，已勾选其中 {selected} 题。",
-      "run.exclude.pasteExtra": "另有 {count} 个不在本记录的剩余题目中（可能此前已排除）。",
-      "run.exclude.allSelected": "已勾选全部 {count} 题，没有剩余题目可生成。请至少保留 1 题不排除（取消该题勾选或清空已选）。",
-      "run.exclude.selected": "已选 {count} 题排除",
-      "run.exclude.action": "排除所选并重新生成 ZIP",
-      "run.exclude.clear": "清空已选",
-      "run.exclude.regenerating": "正在重新生成…",
-      "run.exclude.applied": "已排除 {count} 题（不包含在新 ZIP 中）：{pids}",
+      "pick.title": "选择要导入的题目",
+      "pick.subtitle": "默认全部勾选。取消勾选不想导入的题目，确认后才会生成 ZIP。",
+      "pick.selected": "已选 {selected} / {total} 题",
+      "pick.selectAll": "全选",
+      "pick.clear": "取消全选",
+      "pick.col": "选择",
+      "pick.choose": "选择 {pid}",
+      "pick.confirm": "生成所选题目的 ZIP",
+      "pick.confirming": "正在生成…",
+      "pick.errorNone": "请至少选择一道要导入的题目。",
+      "pick.hint": "可逐题勾选；至少要保留一道题。",
+      "pick.source": "解析结果：{title}",
     }
 
     const EN = {
@@ -160,13 +157,13 @@ window.__ModuleLoader__.load({
       'page.refreshing': 'Refreshing…',
       'page.loadError': 'Could not read local history: {message}',
       'page.footer': "Generated ZIP files stay on this machine and the run history is kept in the DSH data folder.",
-      'form.title': "Generate an import package",
-      'form.subtitle': "Choose a training list or a problem, read the Luogu manifest, then start a new session to generate and verify the ZIP.",
+      'form.title': "Choose problems",
+      'form.subtitle': "Enter a training list or problem IDs, click “Load problems”, then choose which ones to import.",
       'form.luoguLabel': 'Luogu training link, training ID or single problem ID',
       'form.luoguPlaceholder': 'https://www.luogu.com.cn/training/100 or P1001',
       'form.luoguHelp': 'Accepts a Luogu training URL, a numeric training ID, or a problem ID such as P1001 or B2002.',
-      'form.submit': "Generate ZIP",
-      'form.submitting': "Reading the input and starting…",
+      'form.submit': "Load problems",
+      'form.submitting': "Loading…",
       'form.parsedTraining': "A ZIP for training {id} will be generated",
       'form.parsedProblem': "A ZIP for problem {pid} will be generated",
       "form.errorLuoguRequired": "Enter Luogu training IDs or problem IDs.",
@@ -277,21 +274,18 @@ window.__ModuleLoader__.load({
       "form.testCaseCountHelp": "Default 10; enter a whole number from 5 to 20.",
       "form.errorTestCaseCount": "Test cases per problem must be a whole number from 5 to 20.",
       "run.testCaseCount": "Test cases: {count} per problem",
-      "history.excluded": "Excluded {count}",
-      "run.exclude.col": "Exclude",
-      "run.exclude.choose": "Exclude {pid}",
-      "run.exclude.pasteLabel": "Paste the HOJ import failure message (duplicates are selected automatically)",
-      "run.exclude.pastePlaceholder": "Example: [导入结果] 成功数：0, 失败数：35, 重复失败的题目ID：[LUOGU-P2141, LUOGU-P5731, ...]",
-      "run.exclude.pasteEmpty": "No problem IDs were recognized. Paste the complete HOJ message including “重复失败的题目ID：[LUOGU-P...]”.",
-      "run.exclude.pasteNoMatch": "Recognized {parsed} IDs, but none match the remaining problems in this record (they may already be excluded or belong to another record).",
-      "run.exclude.pasteMatched": "Recognized {parsed} IDs: {matched} match this record and {selected} of them are selected.",
-      "run.exclude.pasteExtra": "{count} more are not among this record's remaining problems (they may already be excluded).",
-      "run.exclude.allSelected": "All {count} problems are selected, leaving nothing to generate. Leave at least one problem out of the exclusion (untick it or clear the selection).",
-      "run.exclude.selected": "{count} selected to exclude",
-      "run.exclude.action": "Exclude selected and regenerate ZIP",
-      "run.exclude.clear": "Clear selection",
-      "run.exclude.regenerating": "Regenerating…",
-      "run.exclude.applied": "Excluded {count} problems (not included in this ZIP): {pids}",
+      "pick.title": "Choose problems to import",
+      "pick.subtitle": "All problems are ticked by default. Untick any you do not want, then confirm to generate the ZIP.",
+      "pick.selected": "{selected} of {total} selected",
+      "pick.selectAll": "Select all",
+      "pick.clear": "Clear selection",
+      "pick.col": "Select",
+      "pick.choose": "Select {pid}",
+      "pick.confirm": "Generate ZIP for selected problems",
+      "pick.confirming": "Generating…",
+      "pick.errorNone": "Select at least one problem to import.",
+      "pick.hint": "Tick individual problems as needed; keep at least one selected.",
+      "pick.source": "Parsed result: {title}",
     }
 
     const CSS_TEXT = `
@@ -588,27 +582,17 @@ textarea.lhi-input { height: auto; min-height: 78px; padding: 8px 11px; resize: 
 .lhi-table td { padding: 7px 10px; vertical-align: top; border-bottom: 1px solid var(--dsw-alias-border-l1); overflow-wrap: anywhere; }
 .lhi-table tbody tr:last-child td { border-bottom: none; }
 .lhi-table .lhi-num { width: 44px; color: var(--dsw-alias-label-secondary); font-variant-numeric: tabular-nums; white-space: nowrap; }
-.lhi-table .lhi-excludeCol { width: 40px; padding-inline: 12px; text-align: center; vertical-align: middle; }
-.lhi-excludeCheck { width: 16px; height: 16px; accent-color: var(--dsw-alias-brand-primary); cursor: pointer; }
-.lhi-excludeCheck:focus-visible { outline: 2px solid var(--dsw-alias-brand-primary); outline-offset: 2px; }
-.lhi-excludePanel {
-  margin-top: 12px;
-  padding: 12px 14px;
-  border: 1px solid var(--dsw-alias-border-l1);
-  border-radius: 9px;
-  background: var(--dsw-alias-bg-layer-2);
-}
-.lhi-excludeHint { margin: 0; font-size: 12.5px; line-height: 1.65; color: var(--dsw-alias-label-secondary); overflow-wrap: anywhere; }
-.lhi-excludePastePanel { margin-top: 0; margin-bottom: 12px; }
-.lhi-excludePasteLabel { margin: 0 0 7px; font-size: 12.5px; line-height: 1.55; font-weight: 600; }
-textarea.lhi-excludePaste { min-height: 58px; padding: 7px 10px; font-size: 12px; line-height: 1.55; resize: vertical; }
-.lhi-excludePasteStatus { margin: 7px 0 0; font-size: 12px; line-height: 1.55; color: var(--dsw-alias-label-secondary); overflow-wrap: anywhere; }
-.lhi-excludePasteStatus--error { color: var(--dsw-alias-state-error-primary); }
-.lhi-excludeWarning { margin: 7px 0 0; font-size: 12px; line-height: 1.55; font-weight: 600; color: var(--dsw-alias-state-warn-primary); overflow-wrap: anywhere; }
-.lhi-excludeActions { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-start; gap: 10px; margin-top: 10px; }
-.lhi-excludeCount { font-size: 12.5px; line-height: 20px; font-weight: 600; }
-.lhi-excludeApplied { margin: 10px 0 0; font-size: 12.5px; line-height: 1.6; color: var(--dsw-alias-state-success-primary); overflow-wrap: anywhere; }
-.lhi-excludeError { margin-top: 8px; }
+.lhi-table .lhi-pickCol { width: 44px; padding-inline: 12px; text-align: center; vertical-align: middle; }
+.lhi-pickCheck { width: 16px; height: 16px; accent-color: var(--dsw-alias-brand-primary); cursor: pointer; }
+.lhi-pickCheck:focus-visible { outline: 2px solid var(--dsw-alias-brand-primary); outline-offset: 2px; }
+.lhi-pickCard { margin-top: 16px; }
+.lhi-pickSub { margin: 4px 0 0; }
+.lhi-pickSource { margin: 4px 0 0; font-size: 12px; line-height: 1.55; color: var(--dsw-alias-label-secondary); overflow-wrap: anywhere; }
+.lhi-pickCount { font-size: 12.5px; line-height: 20px; font-weight: 600; white-space: nowrap; }
+.lhi-pickToolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-start; gap: 8px 10px; margin: 0 0 10px; }
+.lhi-pickHint { margin: 0; font-size: 12px; line-height: 1.55; color: var(--dsw-alias-label-secondary); overflow-wrap: anywhere; }
+.lhi-pickFooter { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-start; gap: 10px 12px; margin-top: 12px; }
+.lhi-pickError { margin: 8px 0 0; }
 .lhi-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12px; }
 .lhi-nowrap { white-space: nowrap; }
 .lhi-srOnly {
@@ -1280,52 +1264,6 @@ details[open] > .lhi-resultPanelSummary .lhi-resultPanelTitle::before { transfor
       return Number.isInteger(count) && count >= 5 && count <= 20 ? count : 10
     }
 
-    function runExcludedProblems(run) {
-      const manifest = run && run.manifest
-      return manifest && Array.isArray(manifest.excludedProblems) ? manifest.excludedProblems : []
-    }
-
-    function runExcludedCount(run) {
-      return runExcludedProblems(run).length
-    }
-
-    function parseHojDuplicatePids(raw) {
-      const text = String(raw ?? '')
-      const pids = []
-      const seen = new Set()
-      const add = value => {
-        const token = String(value ?? '').trim()
-        if (!/^[A-Za-z][A-Za-z0-9_]*$/.test(token) || !/\d/.test(token)) return
-        const key = token.toUpperCase()
-        if (seen.has(key)) return
-        seen.add(key)
-        pids.push(key)
-      }
-      // HOJ displays Luogu-origin problems as LUOGU-<pid>, for example LUOGU-P2141.
-      for (const match of text.matchAll(/LUOGU[-_ ]*([A-Za-z][A-Za-z0-9_]*)/gi)) add(match[1])
-      // Also allow pasting just the bracketed PID list without the LUOGU- prefix.
-      if (pids.length === 0) {
-        for (const match of text.matchAll(/\b([A-Za-z][A-Za-z0-9_]*\d[A-Za-z0-9_]*)\b/g)) add(match[1])
-      }
-      return pids
-    }
-
-    function matchHojDuplicatePids(raw, problems) {
-      const wanted = new Set(parseHojDuplicatePids(raw))
-      if (wanted.size === 0) return []
-      const matched = []
-      const seen = new Set()
-      for (const problem of Array.isArray(problems) ? problems : []) {
-        const pid = problem && typeof problem.pid === 'string' ? problem.pid : ''
-        if (pid === '') continue
-        const key = pid.trim().toUpperCase()
-        if (!wanted.has(key) || seen.has(key)) continue
-        seen.add(key)
-        matched.push(pid)
-      }
-      return matched
-    }
-
     function timeText(at, t, now = Date.now()) {
       const diff = Math.max(0, now - Number(at || 0))
       if (!Number.isFinite(diff) || diff < 60_000) return t('time.justNow')
@@ -1366,6 +1304,7 @@ details[open] > .lhi-resultPanelSummary .lhi-resultPanelTitle::before { transfor
         h('div', { className: 'lhi-cardHead' },
           h('div', null,
             h('h2', { className: 'lhi-cardTitle' }, t('form.title')),
+            h('p', { className: 'lhi-cardSub' }, t('form.subtitle')),
           ),
         ),
         h('form', { onSubmit, noValidate: true },
@@ -1444,11 +1383,7 @@ details[open] > .lhi-resultPanelSummary .lhi-resultPanelTitle::before { transfor
       )
     }
 
-    function ManifestCard({
-      run, t, onOpenSession, selectionEnabled = false, excludePids = [],
-      onToggleProblem, onRegenerate, regenerating = false, regenerateError = null,
-      hojErrorText = '', onHojErrorChange, onClearSelection,
-    }) {
+    function ManifestCard({ run, t, onOpenSession }) {
       const manifest = run.manifest
       if (!manifest) return null
       const problemCount = manifest.problemCount ?? (manifest.problems ? manifest.problems.length : 0)
@@ -1461,35 +1396,6 @@ details[open] > .lhi-resultPanelSummary .lhi-resultPanelTitle::before { transfor
             })
           : t('run.manifestCount.problem')
       const problems = Array.isArray(manifest.problems) ? manifest.problems : []
-      const excludedProblems = runExcludedProblems(run)
-      const excludedCount = excludedProblems.length
-      const selectedPids = Array.isArray(excludePids) ? excludePids : []
-      const selectedSet = new Set(selectedPids)
-      const allSelected = problems.length > 0 && problems.every(problem => selectedSet.has(problem.pid))
-      const parsedHojPids = parseHojDuplicatePids(hojErrorText)
-      let pasteStatus = null
-      let pasteStatusIsError = false
-      if (hojErrorText.trim() !== '') {
-        if (parsedHojPids.length === 0) {
-          pasteStatus = t('run.exclude.pasteEmpty')
-          pasteStatusIsError = true
-        } else {
-          const matchedPids = matchHojDuplicatePids(hojErrorText, problems)
-          if (matchedPids.length === 0) {
-            pasteStatus = t('run.exclude.pasteNoMatch', { parsed: parsedHojPids.length })
-            pasteStatusIsError = true
-          } else {
-            const selectedMatched = matchedPids.filter(pid => selectedSet.has(pid)).length
-            const extra = parsedHojPids.length - matchedPids.length
-            pasteStatus = t('run.exclude.pasteMatched', {
-              parsed: parsedHojPids.length,
-              matched: matchedPids.length,
-              selected: selectedMatched,
-            })
-            if (extra > 0) pasteStatus += ` ${t('run.exclude.pasteExtra', { count: extra })}`
-          }
-        }
-      }
       return h('section', { className: 'lhi-card' },
         h('div', { className: 'lhi-cardHead lhi-runHead' },
           h('div', { className: 'lhi-runHeadMain' },
@@ -1515,37 +1421,11 @@ details[open] > .lhi-resultPanelSummary .lhi-resultPanelTitle::before { transfor
           ),
         ),
         h('div', { className: 'lhi-cardSub', style: { margin: '2px 0 9px' } }, countLabel),
-        selectionEnabled
-          ? h('div', { className: 'lhi-excludePanel lhi-excludePastePanel' },
-              h('p', { className: 'lhi-excludePasteLabel' }, t('run.exclude.pasteLabel')),
-              h('textarea', {
-                className: 'lhi-input lhi-excludePaste',
-                rows: 2,
-                value: hojErrorText,
-                disabled: regenerating,
-                placeholder: t('run.exclude.pastePlaceholder'),
-                'aria-label': t('run.exclude.pasteLabel'),
-                spellCheck: false,
-                onChange: event => {
-                  if (typeof onHojErrorChange === 'function') onHojErrorChange(event.target.value)
-                },
-              }),
-              pasteStatus !== null
-                ? h('p', {
-                    className: `lhi-excludePasteStatus${pasteStatusIsError ? ' lhi-excludePasteStatus--error' : ''}`,
-                    role: 'status',
-                  }, pasteStatus)
-                : null,
-            )
-          : null,
         problems.length > 0
           ? h('div', { className: 'lhi-tableWrap' },
               h('table', { className: 'lhi-table', 'aria-label': t('run.manifestTitle') },
                 h('thead', null,
                   h('tr', null,
-                    selectionEnabled
-                      ? h('th', { scope: 'col', className: 'lhi-excludeCol' }, h('span', { className: 'lhi-srOnly' }, t('run.exclude.col')))
-                      : null,
                     h('th', { scope: 'col', className: 'lhi-num' }, t('run.table.index')),
                     h('th', { scope: 'col' }, t('run.table.pid')),
                     h('th', { scope: 'col' }, t('run.table.name')),
@@ -1554,17 +1434,6 @@ details[open] > .lhi-resultPanelSummary .lhi-resultPanelTitle::before { transfor
                 ),
                 h('tbody', null,
                   problems.map((problem, index) => h('tr', { key: `${problem.pid}-${index}` },
-                    selectionEnabled
-                      ? h('td', { className: 'lhi-excludeCol' },
-                          h('input', {
-                            type: 'checkbox', className: 'lhi-excludeCheck',
-                            checked: selectedSet.has(problem.pid),
-                            disabled: regenerating,
-                            onChange: () => onToggleProblem(problem.pid),
-                            'aria-label': t('run.exclude.choose', { pid: problem.pid }),
-                          }),
-                        )
-                      : null,
                     h('td', { className: 'lhi-num' }, String(index + 1)),
                     h('td', { className: 'lhi-nowrap' }, h('span', { className: 'lhi-mono' }, problem.pid)),
                     h('td', null, problem.name || '—'),
@@ -1574,43 +1443,90 @@ details[open] > .lhi-resultPanelSummary .lhi-resultPanelTitle::before { transfor
               ),
             )
           : null,
-        excludedCount > 0
-          ? h('p', { className: 'lhi-excludeApplied' },
-              t('run.exclude.applied', {
-                count: excludedCount,
-                pids: excludedProblems.map(problem => problem.pid).join('、'),
-              }),
-            )
-          : null,
-        selectionEnabled
-          ? h('div', { className: 'lhi-excludePanel' },
-              h('div', { className: 'lhi-excludeActions' },
-                h('button', {
-                  type: 'button', className: 'lhi-btn lhi-btn--primary',
-                  disabled: selectedPids.length === 0 || regenerating || allSelected,
-                  onClick: onRegenerate,
-                }, regenerating
-                  ? h(React.Fragment, null, h(Spinner), t('run.exclude.regenerating'))
-                  : t('run.exclude.action')),
-                selectedPids.length > 0
-                  ? h('button', {
-                      type: 'button', className: 'lhi-btn lhi-btn--small',
-                      disabled: regenerating,
-                      onClick: () => {
-                        if (typeof onClearSelection === 'function') onClearSelection()
-                      },
-                    }, t('run.exclude.clear'))
-                  : null,
-                h('span', { className: 'lhi-excludeCount' }, t('run.exclude.selected', { count: selectedPids.length })),
+      )
+    }
+
+    function PreviewPicker({
+      preview, t, selectedPids, submitting, error,
+      onToggleProblem, onSelectAll, onClearSelection, onConfirm,
+    }) {
+      if (!preview || !preview.manifest) return null
+      const manifest = preview.manifest
+      const problems = Array.isArray(manifest.problems) ? manifest.problems : []
+      const selectedSet = new Set(Array.isArray(selectedPids) ? selectedPids : [])
+      const selectedCount = problems.filter(problem => selectedSet.has(problem.pid)).length
+      const allSelected = problems.length > 0 && selectedCount === problems.length
+      const title = preview.title || manifest.title || ''
+      return h('section', {
+        className: 'lhi-card lhi-pickCard', id: 'lhi-picker',
+        'aria-labelledby': 'lhi-pick-title',
+      },
+        h('div', { className: 'lhi-cardHead' },
+          h('div', { style: { minWidth: 0 } },
+            h('h2', { id: 'lhi-pick-title', className: 'lhi-cardTitle' }, t('pick.title')),
+            h('p', { className: 'lhi-cardSub lhi-pickSub' }, t('pick.subtitle')),
+            title ? h('p', { className: 'lhi-pickSource' }, t('pick.source', { title })) : null,
+          ),
+          h('span', { className: 'lhi-pickCount', role: 'status' },
+            t('pick.selected', { selected: selectedCount, total: problems.length })),
+        ),
+        h('div', { className: 'lhi-pickToolbar' },
+          h('button', {
+            type: 'button', className: 'lhi-btn lhi-btn--small',
+            onClick: onSelectAll, disabled: submitting || allSelected,
+          }, t('pick.selectAll')),
+          h('button', {
+            type: 'button', className: 'lhi-btn lhi-btn--small',
+            onClick: onClearSelection, disabled: submitting || selectedCount === 0,
+          }, t('pick.clear')),
+          h('p', { className: 'lhi-pickHint' }, t('pick.hint')),
+        ),
+        h('div', { className: 'lhi-tableWrap' },
+          h('table', { className: 'lhi-table', 'aria-label': t('pick.title') },
+            h('thead', null,
+              h('tr', null,
+                h('th', { scope: 'col', className: 'lhi-pickCol' },
+                  h('span', { className: 'lhi-srOnly' }, t('pick.col'))),
+                h('th', { scope: 'col', className: 'lhi-num' }, t('run.table.index')),
+                h('th', { scope: 'col' }, t('run.table.pid')),
+                h('th', { scope: 'col' }, t('run.table.name')),
+                h('th', { scope: 'col' }, t('run.table.difficulty')),
               ),
-              allSelected
-                ? h('p', { className: 'lhi-excludeWarning', role: 'status' }, t('run.exclude.allSelected', { count: problems.length }))
-                : null,
-            )
+            ),
+            h('tbody', null,
+              problems.map((problem, index) => h('tr', { key: `${problem.pid}-${index}` },
+                h('td', { className: 'lhi-pickCol' },
+                  h('input', {
+                    type: 'checkbox', className: 'lhi-pickCheck',
+                    checked: selectedSet.has(problem.pid),
+                    disabled: submitting,
+                    onChange: () => onToggleProblem(problem.pid),
+                    'aria-label': t('pick.choose', { pid: problem.pid }),
+                  }),
+                ),
+                h('td', { className: 'lhi-num' }, String(index + 1)),
+                h('td', { className: 'lhi-nowrap' }, h('span', { className: 'lhi-mono' }, problem.pid)),
+                h('td', null, problem.name || '—'),
+                h('td', { className: 'lhi-nowrap' }, problem.difficultyLabel || String(problem.difficulty ?? '')),
+              )),
+            ),
+          ),
+        ),
+        selectedCount === 0
+          ? h('p', { className: 'lhi-fieldError', role: 'status' }, t('pick.errorNone'))
           : null,
-        regenerateError !== null && regenerateError !== undefined && regenerateError !== ''
-          ? h('p', { className: 'lhi-fieldError lhi-excludeError', role: 'alert' }, regenerateError)
+        error !== null && error !== undefined && error !== ''
+          ? h('p', { className: 'lhi-fieldError lhi-pickError', role: 'alert' }, error)
           : null,
+        h('div', { className: 'lhi-pickFooter' },
+          h('button', {
+            type: 'button', className: 'lhi-btn lhi-btn--primary',
+            disabled: submitting || selectedCount === 0,
+            onClick: onConfirm,
+          }, submitting
+            ? h(React.Fragment, null, h(Spinner), t('pick.confirming'))
+            : t('pick.confirm')),
+        ),
       )
     }
 
@@ -1793,18 +1709,10 @@ details[open] > .lhi-resultPanelSummary .lhi-resultPanelTitle::before { transfor
       )
     }
 
-    function RunDetail({
-      run, t, onOpenSession, selectionEnabled = false, excludePids = [],
-      onToggleProblem, onRegenerate, regenerating = false, regenerateError = null,
-      hojErrorText = '', onHojErrorChange, onClearSelection,
-    }) {
+    function RunDetail({ run, t, onOpenSession }) {
       const active = isBusy(run.status)
       return h(React.Fragment, null,
-        h(ManifestCard, {
-          run, t, onOpenSession, selectionEnabled, excludePids,
-          onToggleProblem, onRegenerate, regenerating, regenerateError,
-          hojErrorText, onHojErrorChange, onClearSelection,
-        }),
+        h(ManifestCard, { run, t, onOpenSession }),
         active
           ? h('section', {
               className: 'lhi-card lhi-generating',
@@ -1821,48 +1729,7 @@ details[open] > .lhi-resultPanelSummary .lhi-resultPanelTitle::before { transfor
       )
     }
 
-    function DetailDrawer({ run, t, onClose, onOpenSession, onRegenerate }) {
-      const [excludePids, setExcludePids] = useState([])
-      const [regenerating, setRegenerating] = useState(false)
-      const [regenerateError, setRegenerateError] = useState(null)
-      const [hojErrorText, setHojErrorText] = useState('')
-      const problems = run.manifest && Array.isArray(run.manifest.problems) ? run.manifest.problems : []
-      const selectionEnabled = !isBusy(run.status) && problems.length > 0 && typeof onRegenerate === 'function'
-      const toggleProblem = (pid) => {
-        setRegenerateError(null)
-        setExcludePids(previous => (
-          previous.includes(pid) ? previous.filter(item => item !== pid) : [...previous, pid]
-        ))
-      }
-      const handleHojErrorChange = (value) => {
-        setRegenerateError(null)
-        setHojErrorText(value)
-        const matchedPids = matchHojDuplicatePids(value, problems)
-        if (matchedPids.length === 0) return
-        setExcludePids(previous => {
-          const next = new Set(previous)
-          for (const pid of matchedPids) next.add(pid)
-          return [...next]
-        })
-      }
-      const clearSelection = () => {
-        setRegenerateError(null)
-        setHojErrorText('')
-        setExcludePids([])
-      }
-      const handleRegenerate = async () => {
-        if (regenerating || !selectionEnabled || excludePids.length === 0) return
-        if (problems.length > 0 && problems.every(problem => excludePids.includes(problem.pid))) return
-        setRegenerating(true)
-        setRegenerateError(null)
-        try {
-          await onRegenerate(run.id, excludePids)
-        } catch (error) {
-          setRegenerateError(error && error.message ? error.message : String(error))
-        } finally {
-          setRegenerating(false)
-        }
-      }
+    function DetailDrawer({ run, t, onClose, onOpenSession }) {
       return h('div', { className: 'lhi-drawerLayer' },
         h('div', { className: 'lhi-drawerScrim', onClick: onClose, 'aria-hidden': true }),
         h('aside', {
@@ -1877,12 +1744,7 @@ details[open] > .lhi-resultPanelSummary .lhi-resultPanelTitle::before { transfor
             }, t('run.close')),
           ),
           h('div', { className: 'lhi-drawerBody' },
-            h(RunDetail, {
-              run, t, onOpenSession, selectionEnabled, excludePids,
-              onToggleProblem: toggleProblem, onRegenerate: handleRegenerate,
-              regenerating, regenerateError, hojErrorText, onHojErrorChange: handleHojErrorChange,
-              onClearSelection: clearSelection,
-            }),
+            h(RunDetail, { run, t, onOpenSession }),
           ),
         ),
       )
@@ -1919,9 +1781,6 @@ details[open] > .lhi-resultPanelSummary .lhi-resultPanelTitle::before { transfor
                           h(StatusPill, { status: run.status, t }),
                           h('span', null, t(`history.kind.${kind}`)),
                           h('span', null, t(`history.problemType.${runProblemType(run)}`)),
-                          runExcludedCount(run) > 0
-                            ? h('span', null, t('history.excluded', { count: runExcludedCount(run) }))
-                            : null,
                           h('span', null, timeText(run.createdAt, t)),
                         ),
                       ),
@@ -1947,6 +1806,9 @@ details[open] > .lhi-resultPanelSummary .lhi-resultPanelTitle::before { transfor
       const [fieldErrors, setFieldErrors] = useState({ luogu: null, testCaseCount: null })
       const [submitError, setSubmitError] = useState(null)
       const [submitting, setSubmitting] = useState(false)
+      const [preview, setPreview] = useState(null)
+      const [selectedPids, setSelectedPids] = useState([])
+      const [previewError, setPreviewError] = useState(null)
 
       const applyState = useCallback((data) => {
         const list = data && Array.isArray(data.runs) ? data.runs : []
@@ -2021,19 +1883,28 @@ details[open] > .lhi-resultPanelSummary .lhi-resultPanelTitle::before { transfor
         return () => window.removeEventListener('keydown', handleKeyDown)
       }, [selectedId])
 
+      const clearPreview = () => {
+        setPreview(null)
+        setSelectedPids([])
+        setPreviewError(null)
+      }
+
       const handleLuoguChange = (value) => {
         setLuogu(value)
         setSubmitError(null)
         if (fieldErrors.luogu !== null) setFieldErrors(previous => ({ ...previous, luogu: null }))
+        clearPreview()
       }
       const handleModeChange = (value) => {
         setMode(value === 'problem' ? 'problem' : 'training')
         setSubmitError(null)
         if (fieldErrors.luogu !== null) setFieldErrors(previous => ({ ...previous, luogu: null }))
+        clearPreview()
       }
       const handleProblemTypeChange = (value) => {
         setProblemType(value === 'oi' ? 'oi' : 'acm')
         setSubmitError(null)
+        clearPreview()
       }
       const handleTestCaseCountChange = (value) => {
         setTestCaseCount(value)
@@ -2041,6 +1912,7 @@ details[open] > .lhi-resultPanelSummary .lhi-resultPanelTitle::before { transfor
         if (fieldErrors.testCaseCount !== null) {
           setFieldErrors(previous => ({ ...previous, testCaseCount: null }))
         }
+        clearPreview()
       }
 
       const handleSubmit = async (event) => {
@@ -2057,7 +1929,7 @@ details[open] > .lhi-resultPanelSummary .lhi-resultPanelTitle::before { transfor
         setSubmitting(true)
         setSubmitError(null)
         try {
-          const data = await requestJson(apiUrl('runs'), {
+          const data = await requestJson(apiUrl('preview'), {
             method: 'POST',
             body: JSON.stringify({
               mode,
@@ -2066,14 +1938,83 @@ details[open] > .lhi-resultPanelSummary .lhi-resultPanelTitle::before { transfor
               input: luogu.trim(),
             }),
           })
+          const nextPreview = data && data.preview ? data.preview : null
+          if (!nextPreview || !nextPreview.manifest || !Array.isArray(nextPreview.manifest.problems)) {
+            throw new Error('服务没有返回解析结果。')
+          }
+          setPreview(nextPreview)
+          setSelectedPids(nextPreview.manifest.problems.map(problem => problem.pid))
+          setPreviewError(null)
+          setFieldErrors({ luogu: null, testCaseCount: null })
+          setLoadError(null)
+        } catch (error) {
+          if (error && (error.field === 'luogu' || error.field === 'testCaseCount')) {
+            setFieldErrors(previous => ({ ...previous, [error.field]: error.message }))
+          } else {
+            setSubmitError(error.message || String(error))
+          }
+        } finally {
+          setSubmitting(false)
+        }
+      }
+
+      const handleToggleProblem = (pid) => {
+        setPreviewError(null)
+        setSelectedPids(previous => (
+          previous.includes(pid) ? previous.filter(item => item !== pid) : [...previous, pid]
+        ))
+      }
+
+      const handleSelectAll = () => {
+        if (!preview || !preview.manifest || !Array.isArray(preview.manifest.problems)) return
+        setSelectedPids(preview.manifest.problems.map(problem => problem.pid))
+        setPreviewError(null)
+      }
+
+      const handleClearSelection = () => {
+        setSelectedPids([])
+        setPreviewError(null)
+      }
+
+      const handleConfirm = async () => {
+        if (submitting) return
+        if (!preview || !preview.manifest || !Array.isArray(preview.manifest.problems)) return
+        const chosen = new Set(selectedPids)
+        const ordered = preview.manifest.problems
+          .filter(problem => chosen.has(problem.pid))
+          .map(problem => problem.pid)
+        if (ordered.length === 0) {
+          setPreviewError(t('pick.errorNone'))
+          return
+        }
+        const trimmedCount = testCaseCount.trim()
+        setSubmitting(true)
+        setPreviewError(null)
+        setSubmitError(null)
+        try {
+          const data = await requestJson(apiUrl('runs'), {
+            method: 'POST',
+            body: JSON.stringify({
+              mode,
+              problemType,
+              testCaseCount: Number(trimmedCount),
+              input: luogu.trim(),
+              selectedPids: ordered,
+            }),
+          })
           const run = data && data.run ? data.run : null
           if (!run || typeof run.id !== 'string') throw new Error('服务没有返回运行记录。')
           setRuns(previous => [run, ...previous.filter(item => item.id !== run.id)])
           setSelectedId(null)
           setFieldErrors({ luogu: null, testCaseCount: null })
           setLoadError(null)
+          setPreview(null)
+          setSelectedPids([])
+          setPreviewError(null)
         } catch (error) {
-          if (error && (error.field === 'luogu' || error.field === 'testCaseCount')) {
+          if (error && error.field === 'selectedPids') {
+            setPreviewError(error.message || String(error))
+          } else if (error && (error.field === 'luogu' || error.field === 'testCaseCount')) {
             setFieldErrors(previous => ({ ...previous, [error.field]: error.message }))
           } else {
             setSubmitError(error.message || String(error))
@@ -2089,19 +2030,6 @@ details[open] > .lhi-resultPanelSummary .lhi-resultPanelTitle::before { transfor
         } catch (error) {
           setLoadError(error.message || String(error))
         }
-      }
-
-      const handleRegenerate = async (sourceRunId, excludePids) => {
-        const data = await requestJson(apiUrl('runs'), {
-          method: 'POST',
-          body: JSON.stringify({ sourceRunId, excludePids }),
-        })
-        const run = data && data.run ? data.run : null
-        if (!run || typeof run.id !== 'string') throw new Error('服务没有返回运行记录。')
-        setRuns(previous => [run, ...previous.filter(item => item.id !== run.id)])
-        setSelectedId(run.id)
-        setLoadError(null)
-        return run
       }
 
       return h('div', { className: 'lhi-page' },
@@ -2132,6 +2060,15 @@ details[open] > .lhi-resultPanelSummary .lhi-resultPanelTitle::before { transfor
                   onTestCaseCountChange: handleTestCaseCountChange,
                   onSubmit: handleSubmit,
                 }),
+                preview !== null
+                  ? h(PreviewPicker, {
+                      preview, t, selectedPids, submitting, error: previewError,
+                      onToggleProblem: handleToggleProblem,
+                      onSelectAll: handleSelectAll,
+                      onClearSelection: handleClearSelection,
+                      onConfirm: handleConfirm,
+                    })
+                  : null,
               ),
               h(History, {
                 t, runs, loading,
@@ -2145,7 +2082,6 @@ details[open] > .lhi-resultPanelSummary .lhi-resultPanelTitle::before { transfor
           ? h(DetailDrawer, {
               key: selected.id,
               run: selected, t, onOpenSession: handleOpenSession,
-              onRegenerate: handleRegenerate,
               onClose: () => setSelectedId(null),
             })
           : null,
@@ -2196,7 +2132,7 @@ details[open] > .lhi-resultPanelSummary .lhi-resultPanelTitle::before { transfor
 
     return {
       inject: ['slots', 'locale'], apply,
-      helpers: { parseHojDuplicatePids, matchHojDuplicatePids, runTestCaseCount },
+      helpers: { runTestCaseCount },
     }
   },
 })

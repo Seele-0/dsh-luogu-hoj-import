@@ -4,7 +4,7 @@ import { mkdtemp, writeFile } from 'node:fs/promises'
 import { createServer } from 'node:http'
 import os from 'node:os'
 import path from 'node:path'
-import { createHttpHandler, RUNS_PATH, ZIP_PATH } from '../lib/http.js'
+import { createHttpHandler, PREVIEW_PATH, RUNS_PATH, ZIP_PATH } from '../lib/http.js'
 
 test('GET ZIP streams an existing .zip for an owner and returns 404 for an unknown run', async () => {
   const temp = await mkdtemp(path.join(os.tmpdir(), 'lhi-http-zip-'))
@@ -43,7 +43,7 @@ test('GET ZIP streams an existing .zip for an owner and returns 404 for an unkno
   }
 })
 
-test('POST runs routes sourceRunId requests to regenerateRun and keeps createRun for new inputs', async () => {
+test('POST preview returns the parsed list without creating a run, and POST runs keeps the submitted selection', async () => {
   const calls = []
   const makeRun = (id, overrides = {}) => ({
     id, createdAt: 1, updatedAt: 1,
@@ -54,13 +54,20 @@ test('POST runs routes sourceRunId requests to regenerateRun and keeps createRun
   const handler = createHttpHandler({
     service: {
       async getState() { return { runs: [], serverTime: 1 } },
+      async previewRun(body) {
+        calls.push({ method: 'previewRun', body })
+        return {
+          title: 'Test',
+          manifest: {
+            title: 'Test', problemCount: 1, availableProblemCount: 2, unselectedProblemCount: 1,
+            problems: [{ pid: 'P1002', name: 'Chosen', difficulty: 1, difficultyLabel: '入门' }],
+          },
+          request: { kind: 'training', entries: [], problemType: 'acm' },
+        }
+      },
       async createRun(body) {
         calls.push({ method: 'createRun', body })
         return makeRun('run-created')
-      },
-      async regenerateRun(body) {
-        calls.push({ method: 'regenerateRun', body })
-        return makeRun('run-regenerated', { request: { ...body, entries: [] } })
       },
       async getZipArtifact() { return null },
     },
@@ -71,24 +78,30 @@ test('POST runs routes sourceRunId requests to regenerateRun and keeps createRun
   await new Promise(resolve => server.listen(0, '127.0.0.1', resolve))
   try {
     const { port } = server.address()
-    const base = `http://127.0.0.1:${port}${RUNS_PATH}`
-    const post = body => fetch(base, {
+    const post = (route, body) => fetch(`http://127.0.0.1:${port}${route}`, {
       method: 'POST',
       headers: { 'content-type': 'application/json' },
       body: JSON.stringify(body),
     })
 
-    const created = await post({ mode: 'training', input: '100' })
+    const parsed = await post(PREVIEW_PATH, {
+      mode: 'training', input: '100', selectedPids: ['P1002'],
+    })
+    assert.equal(parsed.status, 200)
+    const parsedBody = await parsed.json()
+    assert.equal(parsedBody.preview.title, 'Test')
+    assert.equal(parsedBody.preview.manifest.problemCount, 1)
+    assert.equal(parsedBody.run, undefined)
+
+    const created = await post(RUNS_PATH, {
+      mode: 'training', input: '100', selectedPids: ['P1002'],
+    })
     assert.equal(created.status, 200)
     assert.equal((await created.json()).run.id, 'run-created')
 
-    const regenerated = await post({ sourceRunId: 'run-source', excludePids: ['P1002'] })
-    assert.equal(regenerated.status, 200)
-    assert.equal((await regenerated.json()).run.id, 'run-regenerated')
-
     assert.deepEqual(calls, [
-      { method: 'createRun', body: { mode: 'training', input: '100' } },
-      { method: 'regenerateRun', body: { sourceRunId: 'run-source', excludePids: ['P1002'] } },
+      { method: 'previewRun', body: { mode: 'training', input: '100', selectedPids: ['P1002'] } },
+      { method: 'createRun', body: { mode: 'training', input: '100', selectedPids: ['P1002'] } },
     ])
   } finally {
     await new Promise(resolve => server.close(resolve))
