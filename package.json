@@ -1,11 +1,11 @@
 {
   "name": "@dsh-local/view-59190c63-cf81-41c7-94fc-53bd944a6f64",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "private": true,
   "type": "module",
   "description": "洛谷官方题单/题号到 HOJ 的 ZIP 导出面板：解析并去重题单，默认全选后可勾选要导入的题目，支持题型 ACM/OI、每题 5–20 个可调测试点（默认 10）、折叠文件路径/SHA/验证结果与历史记录。",
   "engines": {
-    "dsh": "^0.3.0-rc.2"
+    "dsh": "^0.3.0-rc.2 || ^0.4.0-rc.2"
   },
   "exports": {
     ".": "./index.js",

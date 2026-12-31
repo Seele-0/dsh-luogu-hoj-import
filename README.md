@@ -2,14 +2,17 @@
 
 左侧栏的「洛谷 → HOJ」入口会打开一个常驻 ZIP 导出面板。你只需选择题单或题号，填入一个或多个对应的洛谷链接或编号；点击「解析题目」读取并去重清单后，可在解析结果中勾选要导入的题目（默认全选）。确认选择后，插件才会新建一条普通 DSH 会话，由 `hoj-luogu-import` 技能生成并验证题面、参考解与测试点（默认 10 个，可在 5–20 间调整），最后交付可手动导入 HOJ 的 ZIP。
 
-## 安装
+## 安装与升级
 
-1. 需要 DSH `0.3.0-rc.2` 或兼容的 0.3.x（本包声明 `engines.dsh: ^0.3.0-rc.2`）。
-2. 在 DSH 中打开「插件」→「+ 添加插件」→「安装第三方插件」，输入 GitHub 仓库地址：
-   `https://github.com/Seele-0/dsh-luogu-hoj-import`
-   并安装。启用成功后左侧栏出现「洛谷 → HOJ」。
-3. 配套的 `hoj-luogu-import` 技能随包放在仓库的 `skills/hoj-luogu-import/` 中，**不需要手动复制技能**。生成会话会先尝试加载已安装的技能；如果技能目录里还没有它，提示词会让会话直接读取插件自带副本的 `SKILL.md` 和 `references/`。如果也想在其他会话里直接选用这个技能，可以把这个目录复制到 `<DSH_HOME>/skills/`（默认 `~/.dsh/skills/`）。
-4. 也支持离线安装：在「安装第三方插件」中填本仓库（或解压后的分享包 `plugin` 目录）的完整绝对路径。生成 ZIP 由 DSH 会话完成，需要模型可用并消耗正常模型额度；本地生成/验证测试点还需要 Python 3 与 C++17 编译器（`g++`）。
+插件 `1.1.0` 支持 DeepSeek Harness（DSH）`0.4.0-rc.2` 和 `0.4.1-alpha.1`，并保留 `0.3.0-rc.2` 起的 0.3 系列兼容性。版本范围为 `^0.3.0-rc.2 || ^0.4.0-rc.2`。
+
+1. 打开「插件」→「添加插件」→「安装第三方插件」。
+2. 在「包名或地址」中填入本地 `.tgz` 安装包或含有 `package.json` 的插件目录的绝对路径。也可填入 GitHub 仓库地址 `https://github.com/Seele-0/dsh-luogu-hoj-import`。安装前请核对版本号。
+3. 安装并启用后，从左侧栏打开「洛谷 → HOJ」。如果已安装 `1.0.0`，可在插件详情页更新。若没有更新入口，先卸载旧版，再安装新版。历史记录保留在原位置，无需开启版本豁免。
+
+配套的 `hoj-luogu-import` 技能随包放在 `skills/hoj-luogu-import/` 中，**不需要手动复制技能**。生成会话会先尝试加载已安装的技能。如果技能目录里还没有它，会话会按提示读取插件自带的 `SKILL.md` 和 `references/`。如果也想在其他会话里直接选用这个技能，可以把这个目录复制到 `<DSH_HOME>/skills/`（默认 `~/.dsh/skills/`）。
+
+生成 ZIP 需要可用的模型并消耗正常模型额度。本地生成和验证测试点还需要 Python 3 与 C++17 编译器（`g++`）。
 
 ## 使用
 
@@ -44,7 +47,7 @@
 - **回执**：提示词要求会话在最终回复末尾附 `outcome`、`zipPath`、`zipSha256`、`problemCount`、`testCaseCount`、`problems`、`verification`、`errors` 的 JSON 回执。面板解析最后一次有效回执并显示结果卡：ZIP 文件名与下载按钮；文件路径与 SHA-256 默认折叠在「查看文件路径与 SHA-256」中，展开后可分别复制；默认折叠的验证结果（含通过数）和完整回复；题目清单只在解析清单区域展示一次。没有可解析回执时，可点「打开执行会话」查看。
 - **历史**：保存在 `<DSH_HOME>/luogu-hoj-import/runs.json`（默认 `~/.dsh/luogu-hoj-import/runs.json`），最多保留最近 60 条。会话日志仍由 DSH 自身管理。
 - **权限**：面板的 HTTP 端点位于 `/luogu-hoj-import/`，使用 `auth: 'required'` 并只允许 owner 身份调用；下载接口 `/luogu-hoj-import/zip?run=<runId>` 只读取该次回执中的 ZIP 路径。新会话沿用 DSH 当前默认权限预设，插件不会提高权限；若执行会话请求批准或向你提问，请点「打开执行会话」进入处理。
-- **输出目录**：优先使用注册为 `default-workspace` 的工作区下的 `hoj_luogu_exports/`；找不到时退回 DSH 默认工作目录下的同名子目录。建议文件名：单个题单 `hoj_luogu_training_<id>.zip`、单个题号 `hoj_luogu_problem_<pid小写>.zip`、多输入 `hoj_luogu_batch.zip`。
+- **输出目录**：插件优先选择名为 `default-workspace` 的工作区，其次查找主目录名为 `default-workspace` 的工作区。DSH 0.4 支持多个目录，插件使用所选工作区默认环境的主目录，并按工作区 ID 创建会话。找不到匹配项时使用 DSH 默认工作目录。ZIP 放在该目录的 `hoj_luogu_exports/` 下。建议文件名：单个题单 `hoj_luogu_training_<id>.zip`、单个题号 `hoj_luogu_problem_<pid小写>.zip`、多输入 `hoj_luogu_batch.zip`。
 
 ## 范围与限制
 
