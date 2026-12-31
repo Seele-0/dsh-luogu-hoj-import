@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { mkdtemp, writeFile } from 'node:fs/promises'
+import { mkdtemp, rm, writeFile } from 'node:fs/promises'
 import os from 'node:os'
 import path from 'node:path'
 import { createRunService, viewRun } from '../lib/service.js'
@@ -185,6 +185,90 @@ test('createRun prefetches the manifest, starts a ZIP session and reconciles the
   } finally {
     globalThis.fetch = originalFetch
   }
+})
+
+async function workspaceFixture(t, create = async () => ({ sessionId: 'workspace-session' })) {
+  const temp = await mkdtemp(path.join(os.tmpdir(), 'lhi-workspace-'))
+  t.after(() => rm(temp, { recursive: true, force: true }))
+  t.mock.method(globalThis, 'fetch', async () => new Response(htmlWith(trainingContext)))
+  const registry = {}
+  const controller = {
+    create: t.mock.fn(create),
+    prompt: t.mock.fn(async () => ({ accepted: true })),
+  }
+  const ctx = {
+    workingDirectory: { defaultDirectory: temp },
+    sessionController: controller,
+    get: name => name === 'workspaceRegistry' ? registry : undefined,
+  }
+  const store = new RunStore(path.join(temp, 'runs.json'))
+  const service = createRunService({ ctx, store, dataDir: temp })
+  return { temp, registry, controller, service }
+}
+
+test('DSH 0.4 keeps the chosen workspace ID when environments share a main directory', async t => {
+  const { temp, registry, controller, service } = await workspaceFixture(t)
+  const cwd = path.join(temp, 'default-workspace')
+  const workspaces = [
+    { id: 'other', title: 'other', defaultEnvironmentId: 'env-other' },
+    { id: 'default', title: 'default-workspace', defaultEnvironmentId: 'env-default' },
+  ]
+  registry.list = () => workspaces
+  registry.environments = { mainDirectory: id => ['env-other', 'env-default'].includes(id) ? cwd : undefined }
+  registry.resolveByPath = async () => workspaces[0]
+  const request = { mode: 'training', input: '100' }
+  const exportDir = path.join(cwd, 'hoj_luogu_exports')
+  assert.equal((await service.previewRun(request)).exportDir, exportDir)
+  const run = await service.createRun(request)
+  assert.deepEqual(controller.create.mock.calls[0].arguments, [{ workspaceId: 'default' }])
+  assert.equal(run.exportDir, exportDir)
+  assert.ok(controller.prompt.mock.calls[0].arguments[0].content[0].text.includes(exportDir))
+})
+
+test('DSH 0.3 still finds a renamed default workspace by its path', async t => {
+  const { temp, registry, controller, service } = await workspaceFixture(t)
+  const cwd = path.join(temp, 'default-workspace')
+  registry.list = () => [{ id: 'legacy', title: 'renamed', path: cwd }]
+  const run = await service.createRun({ mode: 'training', input: '100' })
+  assert.equal(run.exportDir, path.join(cwd, 'hoj_luogu_exports'))
+  assert.deepEqual(controller.create.mock.calls[0].arguments, [{ workspaceId: 'legacy' }])
+})
+
+test('a workspace attachment failure reuses the session DSH already created', async t => {
+  const { registry, controller, service } = await workspaceFixture(t, async () => {
+    throw Object.assign(new Error('attach failed'), {
+      code: 'session/workspace-attach-failed',
+      details: { sessionId: 'created', workspaceId: 'workspace' },
+    })
+  })
+  registry.resolveByPath = async () => ({ id: 'workspace' })
+  const run = await service.createRun({ mode: 'training', input: '100' })
+  assert.equal(controller.create.mock.callCount(), 1)
+  assert.deepEqual(controller.create.mock.calls[0].arguments, [{ workspaceId: 'workspace' }])
+  assert.equal(run.sessionId, 'created')
+  assert.equal(controller.prompt.mock.calls[0].arguments[0].sessionId, 'created')
+})
+
+test('reconciliation prefers async live events and falls back to persisted events on rejection', async () => {
+  const live = {
+    readEvents: async () => sessionEventsWithReceipt('/tmp/live.zip'),
+    snapshotEvents: () => sessionEventsWithReceipt('/tmp/legacy.zip'),
+  }
+  const services = {
+    sessions: { get: () => live },
+    sessionQuery: { readSession: async () => ({ events: sessionEventsWithReceipt('/tmp/saved.zip') }) },
+  }
+  const service = createRunService({ ctx: { get: name => services[name] } })
+  const run = { id: 'run-live', sessionId: 'live', errors: [], status: 'running' }
+  await service.reconcileRun(run)
+  assert.equal(run.status, 'completed')
+  assert.equal(run.result.zipPath, '/tmp/live.zip')
+  live.readEvents = async () => { throw new Error('session disposed') }
+  await service.reconcileRun(run)
+  assert.equal(run.result.zipPath, '/tmp/saved.zip')
+  delete live.readEvents
+  await service.reconcileRun(run)
+  assert.equal(run.result.zipPath, '/tmp/legacy.zip')
 })
 
 test('createRun requires a valid type choice and rejects a type/input mismatch without fetching', async () => {

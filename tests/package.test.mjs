@@ -16,7 +16,7 @@ test('manifest keeps the reserved package name and bundle wiring', () => {
   assert.equal(pkg.dsh.client.platform, 'web')
   assert.equal(pkg.dsh.client.immediately, true)
   assert.ok(Array.isArray(pkg.dsh.client.inject) && pkg.dsh.client.inject.length > 0)
-  assert.equal(pkg.engines.dsh, '^0.3.0-rc.2')
+  assert.equal(pkg.engines.dsh, '^0.3.0-rc.2 || ^0.4.0-rc.2')
   assert.ok(Array.isArray(pkg.files))
   for (const entry of ['index.js', 'client.js', 'cordis.patch.yml', 'lib', 'locale', 'README.md', 'icon.svg']) {
     assert.ok(pkg.files.includes(entry), `files includes ${entry}`)
